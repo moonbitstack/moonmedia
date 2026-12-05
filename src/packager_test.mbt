@@ -174,9 +174,9 @@ test "a packaged stream reads back as a fragmented file and cuts the same way" {
   let first = @moonmedia.Packager::new(file, target_duration=0.3)
   // What a player does: the initialisation section, then the segments in order.
   let buf = @buffer.Buffer()
-  buf.write_bytes(first.init_segment())
+  buf.write_bytesview(first.init_segment())
   for segment in first.segments() {
-    buf.write_bytes(segment.data)
+    buf.write_bytesview(segment.data)
   }
   let joined = buf.contents()
   let repackaged = @mp4.Mp4::parse(joined[:])

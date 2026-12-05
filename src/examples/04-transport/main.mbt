@@ -40,7 +40,7 @@ fn main raise {
   )
   let buf = @buffer.Buffer()
   for packet in assembled {
-    buf.write_bytes(packet.encode())
+    buf.write_bytesview(packet.encode())
   }
   let stream = buf.contents()
   println(

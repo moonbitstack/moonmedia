@@ -151,7 +151,7 @@ pub fn ChunkReader::push(
   self : ChunkReader,
   data : BytesView,
 ) -> Array[Message] {
-  self.pending.write_bytes(data)
+  self.pending.write_bytesview(data)
   let out : Array[Message] = []
   while true {
     let bytes = self.pending.contents()
@@ -159,9 +159,9 @@ pub fn ChunkReader::push(
       Some((message, used)) => {
         // Drop what was consumed by rebuilding the buffer from the rest.
         let rest = @buffer.Buffer()
-        rest.write_bytes(bytes[used:])
+        rest.write_bytesview(bytes[used:])
         self.pending.reset()
-        self.pending.write_bytes(rest.contents())
+        self.pending.write_bytesview(rest.contents())
         match message {
           Some(message) => {
             if message.type_ == msg_set_chunk_size &&
@@ -293,7 +293,7 @@ fn ChunkReader::read_one(
   if data.length() < cursor + take {
     return None
   }
-  stream.body.write_bytes(data[cursor:cursor + take])
+  stream.body.write_bytesview(data[cursor:cursor + take])
   cursor = cursor + take
   if stream.body.length() < stream.length {
     return Some((None, cursor))
@@ -374,7 +374,7 @@ pub fn ChunkWriter::write(
     } else {
       self.chunk_size
     }
-    buf.write_bytes(payload[at:at + take])
+    buf.write_bytesview(payload[at:at + take])
     at = at + take
     first = false
   }

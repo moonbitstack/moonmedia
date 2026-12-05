@@ -20,8 +20,8 @@ pub fn client_start(time : Int32, random? : Bytes) -> Bytes {
   let buf = @buffer.Buffer()
   buf.write_byte(version.to_byte())
   write_u32(buf, time)
-  buf.write_bytes(Bytes::make(4, b'\x00'))
-  buf.write_bytes(random.unwrap_or(Bytes::make(random_size, b'\x00')))
+  buf.write_bytesview(Bytes::make(4, b'\x00'))
+  buf.write_bytesview(random.unwrap_or(Bytes::make(random_size, b'\x00')))
   buf.contents()
 }
 
@@ -73,12 +73,12 @@ pub fn Handshake::answer(
   buf.write_byte(version.to_byte())
   let s1 = @buffer.Buffer()
   write_u32(s1, time.unwrap_or(0))
-  s1.write_bytes(Bytes::make(4, b'\x00'))
-  s1.write_bytes(self.random)
+  s1.write_bytesview(Bytes::make(4, b'\x00'))
+  s1.write_bytesview(self.random)
   let s1_bytes = s1.contents()
-  buf.write_bytes(s1_bytes)
+  buf.write_bytesview(s1_bytes)
   // The answer to the client is its own block, unchanged.
-  buf.write_bytes(c1)
+  buf.write_bytesview(c1)
   self.c1 = c1
   self.s1 = s1_bytes
   buf.contents()

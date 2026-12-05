@@ -310,7 +310,7 @@ fn parse_element(
       } else if starts_with(text, cursor, "<![CDATA[") {
         let start = cursor + 9
         let next = skip_past(text, cursor, "]]>")
-        body.write_bytes(@utf8.encode(text[start:next - 3]))
+        body.write_bytesview(@utf8.encode(text[start:next - 3]))
         cursor = next
       } else {
         let (child, next) = parse_element(text, cursor)
@@ -322,7 +322,7 @@ fn parse_element(
       while cursor < text.length() && text[cursor] != '<' {
         cursor = cursor + 1
       }
-      body.write_bytes(@utf8.encode(text[start:cursor]))
+      body.write_bytesview(@utf8.encode(text[start:cursor]))
     }
   }
   raise Malformed(at=cursor, want="an element end", got="nothing")

@@ -92,7 +92,7 @@ pub fn Section::encode(self : Section) -> Bytes {
   )
   buf.write_byte(self.number.to_byte())
   buf.write_byte(self.last_number.to_byte())
-  buf.write_bytes(self.body)
+  buf.write_bytesview(self.body)
   let without_check = buf.contents()
   let check = crc32(without_check[:])
   buf.write_byte(((check >> 24) & 0xFF).to_byte())
@@ -388,7 +388,7 @@ pub fn Pmt::section(self : Pmt) -> Section {
   body.write_byte((self.pcr_pid & 0xFF).to_byte())
   body.write_byte((0xF0 | ((self.descriptors.length() >> 8) & 0xF)).to_byte())
   body.write_byte((self.descriptors.length() & 0xFF).to_byte())
-  body.write_bytes(self.descriptors)
+  body.write_bytesview(self.descriptors)
   for stream in self.streams {
     body.write_byte(stream.stream_type.to_byte())
     body.write_byte((0xE0 | ((stream.pid >> 8) & 0x1F)).to_byte())
@@ -397,7 +397,7 @@ pub fn Pmt::section(self : Pmt) -> Section {
       (0xF0 | ((stream.descriptors.length() >> 8) & 0xF)).to_byte(),
     )
     body.write_byte((stream.descriptors.length() & 0xFF).to_byte())
-    body.write_bytes(stream.descriptors)
+    body.write_bytesview(stream.descriptors)
   }
   Section::new(
     table_id=table_pmt,
@@ -442,10 +442,10 @@ pub fn Section::packets(
     } else {
       room
     }
-    buf.write_bytes(bytes[at:at + take])
+    buf.write_bytesview(bytes[at:at + take])
     at = at + take
     let padding = @buffer.Buffer()
-    padding.write_bytes(buf.contents())
+    padding.write_bytesview(buf.contents())
     for i = padding.length(); i < 184; i = i + 1 {
       padding.write_byte(b'\xFF')
     }
@@ -492,9 +492,9 @@ pub fn sections(
       continue
     }
     if packet.starts_unit {
-      joined.write_bytes(payload_after_pointer(packet))
+      joined.write_bytesview(payload_after_pointer(packet))
     } else {
-      joined.write_bytes(packet.payload)
+      joined.write_bytesview(packet.payload)
     }
   }
   let data = joined.contents()

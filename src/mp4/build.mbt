@@ -64,8 +64,8 @@ pub fn MovieFragment::encode(self : MovieFragment) -> Bytes {
   let data_offset = moof.byte_length() + 8
   let moof = self.moof(data_offset)
   let buf = @buffer.Buffer()
-  buf.write_bytes(moof.encode())
-  buf.write_bytes(mdat(self.sample_bytes()).encode())
+  buf.write_bytesview(moof.encode())
+  buf.write_bytesview(mdat(self.sample_bytes()).encode())
   buf.contents()
 }
 
@@ -76,7 +76,7 @@ pub fn MovieFragment::sample_bytes(self : MovieFragment) -> Bytes {
   let buf = @buffer.Buffer()
   for track in self.tracks {
     for sample in track.samples {
-      buf.write_bytes(sample.data)
+      buf.write_bytesview(sample.data)
     }
   }
   buf.contents()
@@ -344,12 +344,12 @@ fn with_duration(box : Box, duration : Int64) -> Box {
     return box
   }
   let buf = @buffer.Buffer()
-  buf.write_bytes(raw[0:at])
+  buf.write_bytesview(raw[0:at])
   if width == 8 {
     write_u64(buf, duration)
   } else {
     write_u32(buf, duration.to_int())
   }
-  buf.write_bytes(raw[at + width:])
+  buf.write_bytesview(raw[at + width:])
   { ..box, content: Bytes(raw=buf.contents()), }
 }

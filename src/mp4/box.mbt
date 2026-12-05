@@ -329,7 +329,7 @@ fn write_box(buf : @buffer.Buffer, box : Box) -> Unit {
   let payload = match box.content {
     Children(prefix~, boxes~) => {
       let inner = @buffer.Buffer()
-      inner.write_bytes(prefix)
+      inner.write_bytesview(prefix)
       for child in boxes {
         write_box(inner, child)
       }
@@ -356,16 +356,16 @@ fn write_box(buf : @buffer.Buffer, box : Box) -> Unit {
     write_type(buf, box.type_)
   }
   match box.usertype {
-    Some(usertype) => buf.write_bytes(usertype)
+    Some(usertype) => buf.write_bytesview(usertype)
     None => ()
   }
-  buf.write_bytes(payload)
+  buf.write_bytesview(payload)
 }
 
 ///|
 fn write_type(buf : @buffer.Buffer, type_ : StringView) -> Unit {
   let bytes = @utf8.encode(type_)
-  buf.write_bytes(bytes)
+  buf.write_bytesview(bytes)
   for i = bytes.length(); i < 4; i = i + 1 {
     buf.write_byte(b' ')
   }

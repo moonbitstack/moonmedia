@@ -112,7 +112,7 @@ pub fn Session::push(
   data : BytesView,
 ) -> Array[Bytes] raise RtmpError {
   self.bytes_in = self.bytes_in + data.length()
-  self.pending.write_bytes(data)
+  self.pending.write_bytesview(data)
   let out : Array[Bytes] = []
   match self.phase {
     Opening => {
@@ -157,7 +157,7 @@ pub fn Session::push(
 /// Keep what has not been read yet.
 fn Session::replace_pending(self : Session, rest : BytesView) -> Unit {
   self.pending.reset()
-  self.pending.write_bytes(rest)
+  self.pending.write_bytesview(rest)
 }
 
 ///|

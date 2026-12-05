@@ -355,11 +355,11 @@ pub fn Packet::encode(self : Packet) -> Bytes {
   match self.adaptation {
     Some(adaptation) => {
       buf.write_byte(adaptation.raw.length().to_byte())
-      buf.write_bytes(adaptation.raw)
+      buf.write_bytesview(adaptation.raw)
     }
     None => ()
   }
-  buf.write_bytes(self.payload)
+  buf.write_bytesview(self.payload)
   let written = buf.contents()
   if written.length() >= packet_size {
     return written[0:packet_size].to_owned()
@@ -367,7 +367,7 @@ pub fn Packet::encode(self : Packet) -> Bytes {
   // A packet with room to spare is filled with the null byte, which is what the
   // format means by stuffing at the end of a packet.
   let padded = @buffer.Buffer()
-  padded.write_bytes(written)
+  padded.write_bytesview(written)
   for i = written.length(); i < packet_size; i = i + 1 {
     padded.write_byte(b'\xFF')
   }

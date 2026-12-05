@@ -146,9 +146,9 @@ pub fn Pes::encode(self : Pes) -> Bytes {
     buf.write_byte(self.flags.to_byte())
     buf.write_byte(self.timestamp_flags.to_byte())
     buf.write_byte(self.header.length().to_byte())
-    buf.write_bytes(self.header)
+    buf.write_bytesview(self.header)
   }
-  buf.write_bytes(self.data)
+  buf.write_bytesview(self.data)
   buf.contents()
 }
 
@@ -273,7 +273,7 @@ pub fn pes_packets(
       open = true
     }
     if open {
-      joined.write_bytes(packet.payload)
+      joined.write_bytesview(packet.payload)
     }
   }
   if open && joined.length() > 0 {

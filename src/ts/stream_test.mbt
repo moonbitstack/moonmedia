@@ -101,7 +101,7 @@ test "every packet is written back as the bytes it came from" {
   assert_eq(packets.length(), data.length() / 188)
   let buf = @buffer.Buffer()
   for packet in packets {
-    buf.write_bytes(packet.encode())
+    buf.write_bytesview(packet.encode())
   }
   assert_eq(buf.contents(), data)
 }

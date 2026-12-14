@@ -293,41 +293,72 @@ test "a trailing line without a newline is read" {
 }
 
 ///|
-test "panic: a file that is not a playlist is refused" {
-  @m3u8.Playlist::parse("#EXTINF:4,\na.ts\n") |> ignore
+test "refuses: a file that is not a playlist is refused" {
+  assert_true(
+    (Some(@m3u8.Playlist::parse("#EXTINF:4,\na.ts\n")) catch { _ => None })
+    is None,
+  )
 }
 
 ///|
-test "panic: a playlist without a target duration is refused" {
+test "refuses: a playlist without a target duration is refused" {
   // A media playlist has to say how long its longest segment is.
-  @m3u8.Playlist::parse("#EXTM3U\n#EXTINF:4,\na.ts\n") |> ignore
-}
-
-///|
-test "panic: a URI with no duration before it is refused" {
-  @m3u8.Playlist::parse("#EXTM3U\n#EXT-X-TARGETDURATION:4\na.ts\n") |> ignore
-}
-
-///|
-test "panic: a duration that is not a number is refused" {
-  @m3u8.Playlist::parse(
-    "#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:soon,\na.ts\n",
+  assert_true(
+    (Some(@m3u8.Playlist::parse("#EXTM3U\n#EXTINF:4,\na.ts\n")) catch {
+      _ => None
+    })
+    is None,
   )
-  |> ignore
 }
 
 ///|
-test "panic: a key without a method is refused" {
-  @m3u8.Playlist::parse(
-    "#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-KEY:URI=\"k\"\n#EXTINF:4,\na.ts\n",
+test "refuses: a URI with no duration before it is refused" {
+  assert_true(
+    (Some(@m3u8.Playlist::parse("#EXTM3U\n#EXT-X-TARGETDURATION:4\na.ts\n")) catch {
+      _ => None
+    })
+    is None,
   )
-  |> ignore
 }
 
 ///|
-test "panic: a stream without its URI is refused" {
-  @m3u8.Playlist::parse("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000\n")
-  |> ignore
+test "refuses: a duration that is not a number is refused" {
+  assert_true(
+    (Some(
+      @m3u8.Playlist::parse(
+        "#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXTINF:soon,\na.ts\n",
+      ),
+    ) catch {
+      _ => None
+    })
+    is None,
+  )
+}
+
+///|
+test "refuses: a key without a method is refused" {
+  assert_true(
+    (Some(
+      @m3u8.Playlist::parse(
+        "#EXTM3U\n#EXT-X-TARGETDURATION:4\n#EXT-X-KEY:URI=\"k\"\n#EXTINF:4,\na.ts\n",
+      ),
+    ) catch {
+      _ => None
+    })
+    is None,
+  )
+}
+
+///|
+test "refuses: a stream without its URI is refused" {
+  assert_true(
+    (Some(
+      @m3u8.Playlist::parse("#EXTM3U\n#EXT-X-STREAM-INF:BANDWIDTH=1280000\n"),
+    ) catch {
+      _ => None
+    })
+    is None,
+  )
 }
 
 ///|

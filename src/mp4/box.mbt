@@ -373,24 +373,17 @@ fn write_type(buf : @buffer.Buffer, type_ : StringView) -> Unit {
 
 ///|
 fn write_u32(buf : @buffer.Buffer, value : Int32) -> Unit {
-  buf.write_byte(((value >> 24) & 0xFF).to_byte())
-  buf.write_byte(((value >> 16) & 0xFF).to_byte())
-  buf.write_byte(((value >> 8) & 0xFF).to_byte())
-  buf.write_byte((value & 0xFF).to_byte())
+  @fixed.write_i32(buf, value, order=@fixed.Big)
 }
 
 ///|
 fn write_u24(buf : @buffer.Buffer, value : Int32) -> Unit {
-  buf.write_byte(((value >> 16) & 0xFF).to_byte())
-  buf.write_byte(((value >> 8) & 0xFF).to_byte())
-  buf.write_byte((value & 0xFF).to_byte())
+  @fixed.write_u24(buf, value, order=@fixed.Big)
 }
 
 ///|
 fn write_u64(buf : @buffer.Buffer, value : Int64) -> Unit {
-  for shift in [56, 48, 40, 32, 24, 16, 8, 0] {
-    buf.write_byte(((value >> shift) & 0xFFL).to_int().to_byte())
-  }
+  @fixed.write_i64(buf, value, order=@fixed.Big)
 }
 
 ///|
@@ -404,30 +397,34 @@ fn read_type(data : BytesView, at : Int32) -> String raise Mp4Error {
 
 ///|
 fn read_u8(data : BytesView, at : Int32) -> Int32 raise Mp4Error {
-  if at < 0 || at >= data.length() {
-    raise Malformed(at~, want="a byte", got="end of file")
+  match @fixed.read_u8(data, at~) {
+    Some(v) => v
+    None => raise Malformed(at~, want="a byte", got="end of file")
   }
-  data.at(at).to_int() & 0xFF
 }
 
 ///|
 fn read_u16(data : BytesView, at : Int32) -> Int32 raise Mp4Error {
-  (read_u8(data, at) << 8) | read_u8(data, at + 1)
+  match @fixed.read_u16(data, at~, order=@fixed.Big) {
+    Some(v) => v
+    None => raise Malformed(at~, want="a byte", got="end of file")
+  }
 }
 
 ///|
 fn read_u24(data : BytesView, at : Int32) -> Int32 raise Mp4Error {
-  (read_u8(data, at) << 16) |
-  (read_u8(data, at + 1) << 8) |
-  read_u8(data, at + 2)
+  match @fixed.read_u24(data, at~, order=@fixed.Big) {
+    Some(v) => v
+    None => raise Malformed(at~, want="a byte", got="end of file")
+  }
 }
 
 ///|
 fn read_u32(data : BytesView, at : Int32) -> Int32 raise Mp4Error {
-  (read_u8(data, at) << 24) |
-  (read_u8(data, at + 1) << 16) |
-  (read_u8(data, at + 2) << 8) |
-  read_u8(data, at + 3)
+  match @fixed.read_i32(data, at~, order=@fixed.Big) {
+    Some(v) => v
+    None => raise Malformed(at~, want="a byte", got="end of file")
+  }
 }
 
 ///|
@@ -444,7 +441,8 @@ fn read_u32_unsigned(data : BytesView, at : Int32) -> Int64 raise Mp4Error {
 
 ///|
 fn read_u64(data : BytesView, at : Int32) -> Int64 raise Mp4Error {
-  let high = read_u32(data, at).to_int64()
-  let low = read_u32(data, at + 4).to_int64()
-  (high << 32) | low
+  match @fixed.read_i64(data, at~, order=@fixed.Big) {
+    Some(v) => v
+    None => raise Malformed(at~, want="a byte", got="end of file")
+  }
 }

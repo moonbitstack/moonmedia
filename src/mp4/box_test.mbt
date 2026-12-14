@@ -393,28 +393,28 @@ test "a segment index reads and writes the references it carries" {
 }
 
 ///|
-test "panic: a box that ends past the file is refused" {
+test "refuses: a box that ends past the file is refused" {
   // A movie header claiming more bytes than the file holds.
   let data = Bytes::from_array([
     b'\x00', b'\x00', b'\x00', b'\x40', b'm', b'o', b'o', b'v',
   ])
-  @mp4.parse(data[:]) |> ignore
+  assert_true((Some(@mp4.parse(data[:])) catch { _ => None }) is None)
 }
 
 ///|
-test "panic: a box smaller than its own header is refused" {
+test "refuses: a box smaller than its own header is refused" {
   let data = Bytes::from_array([
     b'\x00', b'\x00', b'\x00', b'\x02', b'f', b't', b'y', b'p',
   ])
-  @mp4.parse(data[:]) |> ignore
+  assert_true((Some(@mp4.parse(data[:])) catch { _ => None }) is None)
 }
 
 ///|
-test "panic: trailing bytes that are not a box are refused" {
+test "refuses: trailing bytes that are not a box are refused" {
   let data = Bytes::from_array([
     b'\x00', b'\x00', b'\x00', b'\x08', b'f', b'r', b'e', b'e', b'\x00',
   ])
-  @mp4.parse(data[:]) |> ignore
+  assert_true((Some(@mp4.parse(data[:])) catch { _ => None }) is None)
 }
 
 ///|
@@ -451,4 +451,27 @@ test "the codec string is the three avcC bytes, lower case and zero padded" {
   let data = with_avcc(bytes_of(progressive), b'\x64', b'\x00', b'\x1F')
   let video = @mp4.Mp4::parse(data[:]).tracks()[0]
   assert_eq(video.codec, "avc1.64001f")
+}
+
+///|
+test "64-bit tfdt decode time preserves bit 31 of low word via moonvar/fixed" {
+  let frag = @mp4.MovieFragment::new(1, [
+    {
+      track_id: 1,
+      base_decode_time: 0x0000_0001_8000_0005L,
+      samples: [
+        {
+          data: b"\x01\x02",
+          duration: 10L,
+          composition_offset: 0L,
+          sync: true,
+        },
+      ],
+    },
+  ])
+  let bytes = frag.encode()
+  let file = @mp4.Mp4::parse(bytes[:])
+  let fragments = file.fragments()
+  assert_eq(fragments.length(), 1)
+  assert_eq(fragments[0].runs[0].base_decode_time, 0x0000_0001_8000_0005L)
 }

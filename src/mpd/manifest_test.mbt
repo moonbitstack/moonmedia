@@ -169,23 +169,38 @@ test "a period carries its own base address" {
 }
 
 ///|
-test "panic: a document without a root element is refused" {
-  @mpd.Manifest::parse("<?xml version=\"1.0\"?>") |> ignore
+test "refuses: a document without a root element is refused" {
+  assert_true(
+    (Some(@mpd.Manifest::parse("<?xml version=\"1.0\"?>")) catch { _ => None })
+    is None,
+  )
 }
 
 ///|
-test "panic: a document whose tags do not match is refused" {
-  @mpd.Manifest::parse("<MPD><Period></AdaptationSet></MPD>") |> ignore
+test "refuses: a document whose tags do not match is refused" {
+  assert_true(
+    (Some(@mpd.Manifest::parse("<MPD><Period></AdaptationSet></MPD>")) catch {
+      _ => None
+    })
+    is None,
+  )
 }
 
 ///|
-test "panic: an unclosed element is refused" {
-  @mpd.Manifest::parse("<MPD><Period>") |> ignore
+test "refuses: an unclosed element is refused" {
+  assert_true(
+    (Some(@mpd.Manifest::parse("<MPD><Period>")) catch { _ => None }) is None,
+  )
 }
 
 ///|
-test "panic: a duration that is not one is refused" {
-  @mpd.Manifest::parse("<MPD minBufferTime=\"soon\"/>") |> ignore
+test "refuses: a duration that is not one is refused" {
+  assert_true(
+    (Some(@mpd.Manifest::parse("<MPD minBufferTime=\"soon\"/>")) catch {
+      _ => None
+    })
+    is None,
+  )
 }
 
 ///|
@@ -260,7 +275,7 @@ test "content protection is written back where the schema puts it" {
 }
 
 ///|
-test "panic: a protection header that is not base64 is refused" {
+test "refuses: a protection header that is not base64 is refused" {
   let text = "<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" type=\"static\"><Period><AdaptationSet contentType=\"video\"><ContentProtection schemeIdUri=\"urn:uuid:x\"><cenc:pssh>not base64!</cenc:pssh></ContentProtection></AdaptationSet></Period></MPD>"
-  @mpd.Manifest::parse(text) |> ignore
+  assert_true((Some(@mpd.Manifest::parse(text)) catch { _ => None }) is None)
 }

@@ -42,4 +42,5 @@ source = "src"
 
 import {
   "moonbitstack/moonbase@0.5.2",
+  "moonbitstack/moonvar@0.3.3",
 }

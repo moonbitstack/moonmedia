@@ -250,31 +250,33 @@ test "a packet written here reads back as the packet that went in" {
 }
 
 ///|
-test "panic: a packet that does not start with the sync byte is refused" {
+test "refuses: a packet that does not start with the sync byte is refused" {
   let data = Bytes::make(188, b'\x00')
-  @ts.parse(data[:]) |> ignore
+  assert_true((Some(@ts.parse(data[:])) catch { _ => None }) is None)
 }
 
 ///|
-test "panic: a stream that is not a whole number of packets is refused" {
+test "refuses: a stream that is not a whole number of packets is refused" {
   let data = Bytes::make(200, b'\x00')
-  @ts.parse(data[:]) |> ignore
+  assert_true((Some(@ts.parse(data[:])) catch { _ => None }) is None)
 }
 
 ///|
-test "panic: a packet with neither payload nor adaptation field is refused" {
+test "refuses: a packet with neither payload nor adaptation field is refused" {
   let data = Bytes::from_array([
     b'\x47', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00', b'\x00',
   ])
-  @ts.Packet::parse(data[:]) |> ignore
+  assert_true((Some(@ts.Packet::parse(data[:])) catch { _ => None }) is None)
 }
 
 ///|
-test "panic: a section that claims more bytes than it has is refused" {
+test "refuses: a section that claims more bytes than it has is refused" {
   let data = Bytes::from_array([
     b'\x00', b'\xF0', b'\xFF', b'\x00', b'\x01', b'\xC1', b'\x00', b'\x00',
   ])
-  @ts.Section::parse(data[:], 0) |> ignore
+  assert_true(
+    (Some(@ts.Section::parse(data[:], 0)) catch { _ => None }) is None,
+  )
 }
 
 ///|

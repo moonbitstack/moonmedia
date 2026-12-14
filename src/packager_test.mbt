@@ -159,13 +159,15 @@ test "the master playlist names the codecs a player has to support" {
 }
 
 ///|
-test "panic: a file with no movie header cannot be cut" {
+test "refuses: a file with no movie header cannot be cut" {
   let file = @mp4.Mp4::parse(
     Bytes::from_array([
       b'\x00', b'\x00', b'\x00', b'\x08', b'f', b't', b'y', b'p',
     ]),
   )
-  @moonmedia.Packager::new(file) |> ignore
+  assert_true(
+    (Some(@moonmedia.Packager::new(file)) catch { _ => None }) is None,
+  )
 }
 
 ///|

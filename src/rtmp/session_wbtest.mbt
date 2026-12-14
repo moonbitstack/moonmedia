@@ -106,13 +106,16 @@ test "the handshake echoes what each side sent" {
 }
 
 ///|
-test "panic: a client that echoes the wrong block is refused" {
+test "refuses: a client that echoes the wrong block is refused" {
   let client = client_start(0)
   let server = Handshake::new(
     random=Bytes::makei(1528, i => (i & 0xFF).to_byte()),
   )
   let _ = server.answer(client[:])
-  server.complete_with(Bytes::make(1536, b'\x00'))
+  assert_true(
+    (Some(server.complete_with(Bytes::make(1536, b'\x00'))) catch { _ => None })
+    is None,
+  )
 }
 
 ///|
@@ -245,7 +248,7 @@ test "metadata arrives as the pairs the publisher sent" {
 }
 
 ///|
-test "panic: a packet that does not begin an AMF0 value is refused" {
+test "refuses: a packet that does not begin an AMF0 value is refused" {
   let bytes = Bytes::from_array([b'\xFF', b'\x00'])
-  Amf0::decode(bytes[:]) |> ignore
+  assert_true((Some(Amf0::decode(bytes[:])) catch { _ => None }) is None)
 }

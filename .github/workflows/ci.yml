@@ -58,19 +58,6 @@ jobs:
             fi
           done
 
-      # A player is the other end of a container. What this library packages is
-      # handed to ffmpeg, which has to read the same frames, key frames and
-      # length out of it and decode every one of them.
-      - name: the package plays in ffmpeg
-        if: runner.os == 'Linux'
-        run: |
-          if ! command -v ffmpeg > /dev/null || ! command -v ffprobe > /dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
-          fi
-          ffmpeg -version | head -1
-          python3 scripts/check_interop.py
-
       - name: lint (fmt is clean)
         run: |
           moon fmt && git diff --exit-code
@@ -99,3 +86,28 @@ jobs:
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: the package plays in ffmpeg
+        run: |
+          moon update
+          if ! command -v ffmpeg > /dev/null || ! command -v ffprobe > /dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -1
+          python3 scripts/check_interop.py

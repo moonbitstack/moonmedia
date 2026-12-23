@@ -1,0 +1,3 @@
+predicate valid_ts_pid(pid : Int) {
+  pid >= 0 && pid <= 8191
+}

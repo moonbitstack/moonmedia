@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmedia"
 
-version = "0.2.4"
+version = "0.3.0"
 
 readme = "README.md"
 
@@ -33,7 +33,9 @@ keywords = [
   "cenc",
   "pssh",
   "live-streaming",
-  "moonbit",
+  "ffmpeg",
+  "gpac",
+  "shaka-packager",
 ]
 
 description = "Streaming playlists and containers for MoonBit: m3u8, MPD, MPEG-TS, fMP4 and RTMP."

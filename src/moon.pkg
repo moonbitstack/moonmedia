@@ -8,4 +8,7 @@ import {
 import {
   "moonbitlang/core/buffer",
   "moonbitstack/moonbase/base64",
+  "moonbitstack/moonmedia/mpd",
+  "moonbitstack/moonmedia/rtmp",
+  "moonbitstack/moonmedia/ts",
 } for "test"

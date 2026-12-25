@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmedia"
 
-version = "0.3.1"
+version = "0.3.2"
 
 readme = "README.md"
 
@@ -43,6 +43,6 @@ description = "Streaming playlists and containers for MoonBit: m3u8, MPD, MPEG-T
 source = "src"
 
 import {
-  "moonbitstack/moonbase@0.7.0",
-  "moonbitstack/moonvar@0.4.0",
+  "moonbitstack/moonbase@0.8.0",
+  "moonbitstack/moonvar@0.5.0",
 }

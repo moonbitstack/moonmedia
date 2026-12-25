@@ -548,10 +548,8 @@ reading is compared with a probe's:
 
 All of it passes, and nothing is left out of the comparison: every payload the
 generator writes is replayed, and every stream the packager cuts is played back.
-
-## Conformance
-
-Packaged MP4, Matroska, ADTS, Ogg, FLV, and MPEG-TS streams are decoded and verified end-to-end with `ffmpeg`/`ffprobe` (`scripts/check_interop.py`) in the parallel `conformance` CI job.
+The parallel `conformance` CI job runs `scripts/check_interop.py` with
+`ffmpeg`/`ffprobe` and `moon prove src/laws` on every push.
 
 ## Licence
 

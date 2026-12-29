@@ -4,6 +4,7 @@ package "moonbitstack/moonmedia/rtmp"
 import {
   "moonbitlang/core/buffer",
   "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
 }
 
 // Values
@@ -20,6 +21,8 @@ pub fn decode_all(BytesView) -> Array[Amf0] raise RtmpError
 pub let default_chunk_size : Int32
 
 pub fn encode_all(Array[Amf0]) -> Bytes
+
+pub fn fourcc_to_codec(StringView) -> @spec.CodecId
 
 pub let msg_abort : Int32
 
@@ -102,6 +105,69 @@ pub(all) struct ChunkWriter {
 pub fn ChunkWriter::new() -> Self
 pub fn ChunkWriter::write(Self, Message, chunk_id? : Int32) -> Bytes
 
+#derive(Eq, @debug.Debug)
+pub(all) struct ExAudioHeader {
+  packet_type : ExPacketType
+  fourcc : String
+  payload : Bytes
+}
+pub fn ExAudioHeader::encode(Self) -> Bytes
+pub fn ExAudioHeader::parse(BytesView) -> Self raise @spec.MediaError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ExPacketType {
+  SequenceStart
+  CodedFrames
+  SequenceEnd
+  CodedFramesX
+  Metadata
+  Mpeg2TsSequenceStart
+  Multitrack
+  Other(Int32)
+}
+pub fn ExPacketType::code(Self) -> Int32
+pub fn ExPacketType::of(Int32) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ExVideoHeader {
+  frame_type : Int32
+  packet_type : ExPacketType
+  fourcc : String
+  track_id : Int32?
+  composition_time : Int32
+  payload : Bytes
+}
+pub fn ExVideoHeader::encode(Self) -> Bytes
+pub fn ExVideoHeader::parse(BytesView) -> Self raise @spec.MediaError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FlvHeader {
+  has_audio : Bool
+  has_video : Bool
+}
+pub fn FlvHeader::encode(Self) -> Bytes
+pub fn FlvHeader::parse(BytesView) -> (Self, Int32) raise @spec.MediaError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FlvTag {
+  kind : FlvTagKind
+  timestamp : UInt32
+  stream_id : Int32
+  data : Bytes
+}
+pub fn FlvTag::encode(Self) -> Bytes
+pub fn FlvTag::parse_at(BytesView, Int32) -> (Self, Int32) raise @spec.MediaError
+
+#derive(Eq, @debug.Debug)
+pub(all) enum FlvTagKind {
+  Audio
+  Video
+  Script
+  Other(Int32)
+}
+pub fn FlvTagKind::code(Self) -> Int32
+pub fn FlvTagKind::of(Int32) -> Self
+
 pub struct Handshake {
   random : Bytes
   mut s1 : Bytes
@@ -120,10 +186,7 @@ pub(all) struct Message {
   timestamp : Int32
   payload : Bytes
 }
-pub fn Message::equal(Self, Self) -> Bool
 pub fn Message::new(Int32, Int32, Bytes, timestamp? : Int32) -> Self
-pub fn Message::not_equal(Self, Self) -> Bool
-pub fn Message::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Phase {

@@ -6,6 +6,7 @@ import {
 }
 
 // Values
+pub fn substitute_defines(StringView, Array[Define]) -> String
 
 // Errors
 pub(all) suberror PlaylistError {
@@ -21,10 +22,7 @@ pub(all) struct ByteRange {
   mut length : Int64
   mut offset : Int64?
 }
-pub fn ByteRange::equal(Self, Self) -> Bool
 pub fn ByteRange::new(Int64, offset? : Int64) -> Self
-pub fn ByteRange::not_equal(Self, Self) -> Bool
-pub fn ByteRange::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Cipher {
@@ -34,10 +32,7 @@ pub(all) enum Cipher {
   Other(String)
 }
 pub fn Cipher::code(Self) -> String
-pub fn Cipher::equal(Self, Self) -> Bool
-pub fn Cipher::not_equal(Self, Self) -> Bool
 pub fn Cipher::of(StringView) -> Self
-pub fn Cipher::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct DateRange {
@@ -53,10 +48,7 @@ pub(all) struct DateRange {
   mut end_on_next : Bool
   mut extra : Array[String]
 }
-pub fn DateRange::equal(Self, Self) -> Bool
 pub fn DateRange::new(String, start_date? : String) -> Self
-pub fn DateRange::not_equal(Self, Self) -> Bool
-pub fn DateRange::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Define {
@@ -65,10 +57,7 @@ pub(all) struct Define {
   mut import_ : String?
   mut queryparam : String?
 }
-pub fn Define::equal(Self, Self) -> Bool
 pub fn Define::new(String, String) -> Self
-pub fn Define::not_equal(Self, Self) -> Bool
-pub fn Define::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct IFrameStream {
@@ -83,20 +72,14 @@ pub(all) struct IFrameStream {
   mut stable_variant_id : String?
   mut extra : Array[String]
 }
-pub fn IFrameStream::equal(Self, Self) -> Bool
 pub fn IFrameStream::new(String, bandwidth? : Int32) -> Self
-pub fn IFrameStream::not_equal(Self, Self) -> Bool
-pub fn IFrameStream::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct InitSection {
   mut uri : String
   mut byte_range : ByteRange?
 }
-pub fn InitSection::equal(Self, Self) -> Bool
 pub fn InitSection::new(String, byte_range? : ByteRange) -> Self
-pub fn InitSection::not_equal(Self, Self) -> Bool
-pub fn InitSection::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Key {
@@ -107,11 +90,8 @@ pub(all) struct Key {
   mut key_format_versions : String?
   mut extra : Array[String]
 }
-pub fn Key::equal(Self, Self) -> Bool
 pub fn Key::is_plain(Self) -> Bool
 pub fn Key::new(String, cipher? : Cipher, iv? : String, key_format? : String, key_format_versions? : String) -> Self
-pub fn Key::not_equal(Self, Self) -> Bool
-pub fn Key::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Master {
@@ -127,10 +107,7 @@ pub(all) struct Master {
   mut unknown : Array[String]
 }
 pub fn Master::encode(Self) -> String
-pub fn Master::equal(Self, Self) -> Bool
 pub fn Master::new() -> Self
-pub fn Master::not_equal(Self, Self) -> Bool
-pub fn Master::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum MediaKind {
@@ -141,10 +118,7 @@ pub(all) enum MediaKind {
   Other(String)
 }
 pub fn MediaKind::code(Self) -> String
-pub fn MediaKind::equal(Self, Self) -> Bool
-pub fn MediaKind::not_equal(Self, Self) -> Bool
 pub fn MediaKind::of(StringView) -> Self
-pub fn MediaKind::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct MediaPlaylist {
@@ -169,11 +143,9 @@ pub(all) struct MediaPlaylist {
   mut rendition_reports : Array[RenditionReport]
   mut unknown : Array[String]
 }
+pub fn MediaPlaylist::delta(Self, Int32) -> Self
 pub fn MediaPlaylist::encode(Self) -> String
-pub fn MediaPlaylist::equal(Self, Self) -> Bool
 pub fn MediaPlaylist::new(Int32) -> Self
-pub fn MediaPlaylist::not_equal(Self, Self) -> Bool
-pub fn MediaPlaylist::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Part {
@@ -183,10 +155,7 @@ pub(all) struct Part {
   mut byte_range : ByteRange?
   mut gap : Bool
 }
-pub fn Part::equal(Self, Self) -> Bool
 pub fn Part::new(String, Double, independent? : Bool, byte_range? : ByteRange, gap? : Bool) -> Self
-pub fn Part::not_equal(Self, Self) -> Bool
-pub fn Part::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Playlist {
@@ -194,13 +163,10 @@ pub(all) enum Playlist {
   MediaPlaylist(MediaPlaylist)
 }
 pub fn Playlist::encode(Self) -> String
-pub fn Playlist::equal(Self, Self) -> Bool
 pub fn Playlist::is_master(Self) -> Bool
 pub fn Playlist::master(Self) -> Master?
 pub fn Playlist::media(Self) -> MediaPlaylist?
-pub fn Playlist::not_equal(Self, Self) -> Bool
 pub fn Playlist::parse(StringView) -> Self raise PlaylistError
-pub fn Playlist::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum PlaylistType {
@@ -208,9 +174,6 @@ pub(all) enum PlaylistType {
   Vod
   Other(String)
 }
-pub fn PlaylistType::equal(Self, Self) -> Bool
-pub fn PlaylistType::not_equal(Self, Self) -> Bool
-pub fn PlaylistType::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct PreloadHint {
@@ -220,10 +183,7 @@ pub(all) struct PreloadHint {
   mut start : Int64?
   mut extra : Array[String]
 }
-pub fn PreloadHint::equal(Self, Self) -> Bool
 pub fn PreloadHint::new(String, String, byte_range? : ByteRange, start? : Int64) -> Self
-pub fn PreloadHint::not_equal(Self, Self) -> Bool
-pub fn PreloadHint::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Rendition {
@@ -243,10 +203,7 @@ pub(all) struct Rendition {
   mut forced : Bool
   mut extra : Array[String]
 }
-pub fn Rendition::equal(Self, Self) -> Bool
 pub fn Rendition::new(MediaKind, String, String, uri? : String) -> Self
-pub fn Rendition::not_equal(Self, Self) -> Bool
-pub fn Rendition::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct RenditionReport {
@@ -255,20 +212,14 @@ pub(all) struct RenditionReport {
   mut last_part : Int32?
   mut extra : Array[String]
 }
-pub fn RenditionReport::equal(Self, Self) -> Bool
 pub fn RenditionReport::new(String, last_msn? : Int64, last_part? : Int32) -> Self
-pub fn RenditionReport::not_equal(Self, Self) -> Bool
-pub fn RenditionReport::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Resolution {
   mut width : Int32
   mut height : Int32
 }
-pub fn Resolution::equal(Self, Self) -> Bool
 pub fn Resolution::new(Int32, Int32) -> Self
-pub fn Resolution::not_equal(Self, Self) -> Bool
-pub fn Resolution::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Segment {
@@ -283,10 +234,7 @@ pub(all) struct Segment {
   mut map : InitSection?
   mut parts : Array[Part]
 }
-pub fn Segment::equal(Self, Self) -> Bool
 pub fn Segment::new(String, Double, title? : String) -> Self
-pub fn Segment::not_equal(Self, Self) -> Bool
-pub fn Segment::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct ServerControl {
@@ -297,10 +245,7 @@ pub(all) struct ServerControl {
   mut can_block_reload : Bool
   mut extra : Array[String]
 }
-pub fn ServerControl::equal(Self, Self) -> Bool
 pub fn ServerControl::new() -> Self
-pub fn ServerControl::not_equal(Self, Self) -> Bool
-pub fn ServerControl::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SessionData {
@@ -310,20 +255,14 @@ pub(all) struct SessionData {
   mut language : String?
   mut extra : Array[String]
 }
-pub fn SessionData::equal(Self, Self) -> Bool
 pub fn SessionData::new(String, value? : String, uri? : String, language? : String) -> Self
-pub fn SessionData::not_equal(Self, Self) -> Bool
-pub fn SessionData::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Start {
   mut time_offset : Double
   mut precise : Bool
 }
-pub fn Start::equal(Self, Self) -> Bool
 pub fn Start::new(Double, precise? : Bool) -> Self
-pub fn Start::not_equal(Self, Self) -> Bool
-pub fn Start::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Variant {
@@ -343,10 +282,7 @@ pub(all) struct Variant {
   mut stable_variant_id : String?
   mut extra : Array[String]
 }
-pub fn Variant::equal(Self, Self) -> Bool
 pub fn Variant::new(String, bandwidth? : Int32, codecs? : String) -> Self
-pub fn Variant::not_equal(Self, Self) -> Bool
-pub fn Variant::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

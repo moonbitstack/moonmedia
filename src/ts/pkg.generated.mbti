@@ -3,6 +3,7 @@ package "moonbitstack/moonmedia/ts"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
 }
 
 // Values
@@ -86,12 +87,9 @@ pub(all) struct Pat {
   programs : Array[Program]
 }
 pub fn Pat::encode(Self) -> Bytes
-pub fn Pat::equal(Self, Self) -> Bool
 pub fn Pat::new(transport_stream? : Int32, version? : Int32, programs? : Array[Program]) -> Self
-pub fn Pat::not_equal(Self, Self) -> Bool
 pub fn Pat::of(Section) -> Self raise TsError
 pub fn Pat::section(Self) -> Section
-pub fn Pat::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Pes {
@@ -120,22 +118,43 @@ pub(all) struct Pmt {
   streams : Array[Stream]
 }
 pub fn Pmt::encode(Self) -> Bytes
-pub fn Pmt::equal(Self, Self) -> Bool
 pub fn Pmt::new(program? : Int32, pcr_pid? : Int32, version? : Int32, descriptors? : Bytes, streams? : Array[Stream]) -> Self
-pub fn Pmt::not_equal(Self, Self) -> Bool
 pub fn Pmt::of(Section) -> Self raise TsError
 pub fn Pmt::section(Self) -> Section
-pub fn Pmt::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Program {
   number : Int32
   pid : Int32
 }
-pub fn Program::equal(Self, Self) -> Bool
 pub fn Program::new(Int32, Int32) -> Self
-pub fn Program::not_equal(Self, Self) -> Bool
-pub fn Program::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Scte35 {
+  splice_command_type : Int32
+  pts_adjustment : Int64
+  event_id : UInt32
+  out_of_network : Bool
+  immediate : Bool
+  splice_time : Int64?
+}
+pub fn Scte35::parse(Section) -> Self raise TsError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Sdt {
+  transport_stream_id : Int32
+  original_network_id : Int32
+  services : Array[SdtService]
+}
+pub fn Sdt::parse(Section) -> Self raise TsError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SdtService {
+  service_id : Int32
+  running_status : Int32
+  free_ca : Bool
+  name : String
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Section {
@@ -148,13 +167,10 @@ pub(all) struct Section {
   body : Bytes
 }
 pub fn Section::encode(Self) -> Bytes
-pub fn Section::equal(Self, Self) -> Bool
 pub fn Section::is_intact(Self) -> Bool
 pub fn Section::new(table_id? : Int32, extension? : Int32, version? : Int32, number? : Int32, last_number? : Int32, body? : Bytes) -> Self
-pub fn Section::not_equal(Self, Self) -> Bool
 pub fn Section::packets(Self, Int32, counter? : Int32) -> Array[Packet]
 pub fn Section::parse(BytesView, Int32) -> (Self, Int32) raise TsError
-pub fn Section::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Stream {
@@ -162,10 +178,25 @@ pub(all) struct Stream {
   pid : Int32
   descriptors : Bytes
 }
-pub fn Stream::equal(Self, Self) -> Bool
 pub fn Stream::new(Int32, Int32, descriptors? : Bytes) -> Self
-pub fn Stream::not_equal(Self, Self) -> Bool
-pub fn Stream::to_repr(Self) -> @debug.Repr
+
+pub struct TsDemuxer {
+  mut remainder : Array[Byte]
+  mut pmt_pid : Int32
+  track_list : Array[@spec.TrackInfo]
+  pid_to_pes : Map[Int32, Array[Byte]]
+  pid_to_pts : Map[Int32, Int64]
+  pid_to_dts : Map[Int32, Int64]
+}
+pub fn TsDemuxer::new() -> Self
+pub impl @spec.Demuxer for TsDemuxer
+
+pub struct TsMuxer {
+  streams : Array[Stream]
+  counters : Map[Int32, Int32]
+}
+pub fn TsMuxer::new() -> Self
+pub impl @spec.Muxer for TsMuxer
 
 // Type aliases
 

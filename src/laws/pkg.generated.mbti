@@ -4,7 +4,19 @@ package "moonbitstack/moonmedia/laws"
 // Values
 pub fn clamp_ts_pid(Int32) -> Int32
 
+pub fn ebml_vint_width(Int32) -> Int32
+
+pub fn nested_box_in_bounds(Int64, Int64, Int64) -> Bool
+
+pub fn ogg_lacing_len(Int32, Int32) -> Int32
+
+pub fn pts_diff_mod33(Int64, Int64) -> Int64
+
+pub fn pts_wrap_add(Int64, Int64) -> Int64
+
 pub fn remaining_box_bytes(Int32, Int32) -> Int32
+
+pub fn rescale_q_bound(Int64, Int64) -> Int64
 
 pub fn valid_packet_len(Int32) -> Bool
 

@@ -1,0 +1,57 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmedia/ogg"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
+}
+
+// Values
+pub fn crc32(BytesView) -> UInt32
+
+// Errors
+
+// Types and methods
+pub struct OggDemuxer {
+  mut buf : Array[Byte]
+  track_list : Array[@spec.TrackInfo]
+  pending : Map[UInt32, Array[Byte]]
+}
+pub fn OggDemuxer::new() -> Self
+pub impl @spec.Demuxer for OggDemuxer
+
+pub struct OggMuxer {
+  mut serial : UInt32
+  mut seq : UInt32
+  tracks : Array[@spec.TrackInfo]
+}
+pub fn OggMuxer::new(serial? : UInt32) -> Self
+pub impl @spec.Muxer for OggMuxer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OggPage {
+  version : Int32
+  continued : Bool
+  bos : Bool
+  eos : Bool
+  granule_position : Int64
+  serial : UInt32
+  sequence : UInt32
+  segments : Array[Int32]
+  body : Bytes
+}
+pub fn OggPage::encode(Self) -> Bytes
+pub fn OggPage::new(UInt32, UInt32, Int64, Bytes, bos? : Bool, eos? : Bool, continued? : Bool, segments? : Array[Int32]) -> Self
+pub fn OggPage::parse_at(BytesView, Int32) -> (Self, Int32) raise @spec.MediaError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OpusTags {
+  vendor : String
+  comments : Array[String]
+}
+pub fn OpusTags::encode(Self) -> Bytes
+pub fn OpusTags::parse(BytesView) -> Self raise @spec.MediaError
+
+// Type aliases
+
+// Traits

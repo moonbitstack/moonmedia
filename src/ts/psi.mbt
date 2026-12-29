@@ -1,157 +1,12 @@
-// Copyright 2026 Leo Cheng
-// SPDX-License-Identifier: Apache-2.0
-
-///|
-/// The identifier of the programme association table.
-pub let table_pat : Int32 = 0x00
-
-///|
-/// The identifier of a programme map table.
-pub let table_pmt : Int32 = 0x02
-
-///|
-/// A section: what the tables are made of (ISO/IEC 13818-1 §2.4.4).
-///
-/// The body is kept as bytes because a table's shape is fixed but its contents
-/// are not, and a reader that wants the parsed form asks for `Pat::of` or
-/// `Pmt::of`.
-#derive(Eq, Debug)
-pub(all) struct Section {
-  table_id : Int32
-  /// The identifier of the stream the table describes.
-  table_id_extension : Int32
-  version : Int32
-  current : Bool
-  number : Int32
-  last_number : Int32
-  body : Bytes
-}
-
-///|
-pub extend Section with Eq::{equal, not_equal}
-
-///|
-pub extend Section with @moonbitlang/core/debug.Debug::{to_repr}
-
-///|
-/// Read the section that starts at `at`, and say how long it was.
-pub fn Section::parse(
-  data : BytesView,
-  at : Int32,
-) -> (Section, Int32) raise TsError {
-  if at + 3 > data.length() {
-    raise Malformed(at~, want="a section header", got="end of data")
-  }
-  let table_id = data.at(at).to_int() & 0xFF
-  let length = ((data.at(at + 1).to_int() & 0xF) << 8) |
-    (data.at(at + 2).to_int() & 0xFF)
-  let total = 3 + length
-  if at + total > data.length() {
-    raise Malformed(
-      at~,
-      want=total.to_string() + " bytes of section",
-      got=(data.length() - at).to_string() + " bytes",
-    )
-  }
-  // Three bytes of header, then four of extension and version control, then
-  // four of checksum. A short section has no room for either.
-  if length < 9 {
-    raise Malformed(
-      at~,
-      want="a section of at least 9 bytes",
-      got=length.to_string(),
-    )
-  }
-  let extension = read_u16(data, at + 3)
-  let control = data.at(at + 5).to_int() & 0xFF
-  let body = data[at + 8:at + total - 4].to_owned()
-  let section = {
-    table_id,
-    table_id_extension: extension,
-    version: (control >> 1) & 0x1F,
-    current: (control & 0x1) != 0,
-    number: data.at(at + 6).to_int() & 0xFF,
-    last_number: data.at(at + 7).to_int() & 0xFF,
-    body,
-  }
-  (section, total)
-}
-
-///|
-/// Write the section back, checksum included.
-pub fn Section::encode(self : Section) -> Bytes {
-  let buf = @buffer.Buffer()
-  buf.write_byte(self.table_id.to_byte())
-  let length = 5 + self.body.length() + 4
-  buf.write_byte((0xB0 | ((length >> 8) & 0xF)).to_byte())
-  buf.write_byte((length & 0xFF).to_byte())
-  buf.write_byte((self.table_id_extension >> 8).to_byte())
-  buf.write_byte((self.table_id_extension & 0xFF).to_byte())
-  buf.write_byte(
-    (0xC0 | (self.version << 1) | (if self.current { 1 } else { 0 })).to_byte(),
-  )
-  buf.write_byte(self.number.to_byte())
-  buf.write_byte(self.last_number.to_byte())
-  buf.write_bytesview(self.body)
-  let without_check = buf.contents()
-  let check = crc32(without_check[:])
-  buf.write_byte(((check >> 24) & 0xFF).to_byte())
-  buf.write_byte(((check >> 16) & 0xFF).to_byte())
-  buf.write_byte(((check >> 8) & 0xFF).to_byte())
-  buf.write_byte((check & 0xFF).to_byte())
-  buf.contents()
-}
-
-///|
-/// The checksum every section ends with: MPEG-2's CRC-32, which differs from
-/// the one Ethernet uses in not inverting the input or the output.
-pub fn crc32(data : BytesView) -> Int32 {
-  let mut crc = 0xFFFF_FFFF
-  for byte in data {
-    crc = crc ^ ((byte.to_int() & 0xFF) << 24)
-    for i = 0; i < 8; i = i + 1 {
-      if (crc & 0x8000_0000) != 0 {
-        crc = (crc << 1) ^ 0x04C1_1DB7
-      } else {
-        crc = crc << 1
-      }
-    }
-  }
-  crc
-}
-
-///|
-/// Whether the section's checksum matches its contents.
-pub fn Section::is_intact(self : Section) -> Bool {
-  // A section whose checksum is right re-checks to zero when the checksum is
-  // included, which is what the format does on purpose.
-  let encoded = self.encode()
-  crc32(encoded[:]) == 0
-}
-
-///|
-fn read_u16(data : BytesView, at : Int32) -> Int32 raise TsError {
-  if at + 2 > data.length() {
-    raise Malformed(at~, want="two bytes", got="end of data")
-  }
-  ((data.at(at).to_int() & 0xFF) << 8) | (data.at(at + 1).to_int() & 0xFF)
-}
-
 ///|
 /// One entry of a programme association table.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct Program {
   number : Int32
   /// The identifier of the packet that carries this programme's map table, or
   /// the network information table when `number` is zero.
   pid : Int32
 }
-
-///|
-pub extend Program with Eq::{equal, not_equal}
-
-///|
-pub extend Program with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// A programme of `number` whose map table is on `pid`.
@@ -161,18 +16,12 @@ pub fn Program::new(number : Int32, pid : Int32) -> Program {
 
 ///|
 /// The programme association table: which programme is on which identifier.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct Pat {
   transport_stream : Int32
   version : Int32
   programs : Array[Program]
 }
-
-///|
-pub extend Pat with Eq::{equal, not_equal}
-
-///|
-pub extend Pat with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// Read a programme association table.
@@ -262,7 +111,7 @@ pub fn Section::new(
 
 ///|
 /// One elementary stream a programme carries.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct Stream {
   /// What the stream is: 0x1B is H.264, 0x0F is AAC in ADTS, 0x24 is HEVC.
   stream_type : Int32
@@ -270,12 +119,6 @@ pub(all) struct Stream {
   /// The descriptors as they came, tag, length and payload together.
   descriptors : Bytes
 }
-
-///|
-pub extend Stream with Eq::{equal, not_equal}
-
-///|
-pub extend Stream with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// A stream of `stream_type` on `pid`, with the descriptors that describe it.
@@ -290,7 +133,7 @@ pub fn Stream::new(
 ///|
 /// The programme map table: what a programme is made of, and which packet
 /// carries its clock.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct Pmt {
   program : Int32
   pcr_pid : Int32
@@ -298,12 +141,6 @@ pub(all) struct Pmt {
   descriptors : Bytes
   streams : Array[Stream]
 }
-
-///|
-pub extend Pmt with Eq::{equal, not_equal}
-
-///|
-pub extend Pmt with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// Read a programme map table.
@@ -414,99 +251,160 @@ pub fn Pmt::encode(self : Pmt) -> Bytes {
 }
 
 ///|
-/// The packets that carry this section on `pid`.
-///
-/// A section longer than a packet is split, which a programme map table with
-/// many streams does; the rest of the last packet is filled with the null byte,
-/// as the format asks.
-pub fn Section::packets(
-  self : Section,
-  pid : Int32,
-  counter? : Int32,
-) -> Array[Packet] {
-  let bytes = self.encode()
-  let out : Array[Packet] = []
-  let mut at = 0
-  let mut count = counter.unwrap_or(0)
-  while at < bytes.length() {
-    let buf = @buffer.Buffer()
-    let mut room = 184
-    if out.length() == 0 {
-      // The first packet says how much of a previous section is still to come,
-      // which is nothing here.
-      buf.write_byte(b'\x00')
-      room = 183
-    }
-    let take = if bytes.length() - at < room {
-      bytes.length() - at
-    } else {
-      room
-    }
-    buf.write_bytesview(bytes[at:at + take])
-    at = at + take
-    let padding = @buffer.Buffer()
-    padding.write_bytesview(buf.contents())
-    for i = padding.length(); i < 184; i = i + 1 {
-      padding.write_byte(b'\xFF')
-    }
-    out.push(
-      Packet::new(
-        pid,
-        padding.contents(),
-        counter=count,
-        starts_unit=out.length() == 0,
-      ),
-    )
-    count = (count + 1) & 0xF
-  }
-  out
+/// Incremental MPEG-TS demuxer implementing `@spec.Demuxer`.
+pub struct TsDemuxer {
+  mut remainder : Array[Byte]
+  mut pmt_pid : Int32
+  track_list : Array[@spec.TrackInfo]
+  pid_to_pes : Map[Int32, Array[Byte]]
+  pid_to_pts : Map[Int32, Int64]
+  pid_to_dts : Map[Int32, Int64]
 }
 
 ///|
-/// The identifier a packet's payload starts with when the packet begins a new
-/// unit: the byte says how many bytes of the previous section are still to come,
-/// and the section starts after them.
-fn payload_after_pointer(packet : Packet) -> BytesView {
-  let payload = packet.payload[:]
-  if payload.length() == 0 {
-    return payload
-  }
-  let pointer = payload.at(0).to_int() & 0xFF
-  if 1 + pointer > payload.length() {
-    payload[payload.length():]
-  } else {
-    payload[1 + pointer:]
+pub fn TsDemuxer::new() -> TsDemuxer {
+  {
+    remainder: [],
+    pmt_pid: -1,
+    track_list: [],
+    pid_to_pes: {},
+    pid_to_pts: {},
+    pid_to_dts: {},
   }
 }
 
 ///|
-/// The sections a PID carries, with the pointer fields taken out.
-pub fn sections(
-  packets : Array[Packet],
+fn TsDemuxer::flush_pes(
+  self : TsDemuxer,
   pid : Int32,
-) -> Array[Section] raise TsError {
-  let out : Array[Section] = []
-  let joined = @buffer.Buffer()
-  for packet in packets {
-    if packet.pid != pid || packet.payload.length() == 0 {
+  events : Array[@spec.DemuxEvent],
+) -> Unit {
+  match self.pid_to_pes.get(pid) {
+    Some(buf) if buf.length() > 0 => {
+      let pts = self.pid_to_pts.get(pid).unwrap_or(0L)
+      let dts = self.pid_to_dts.get(pid).unwrap_or(pts)
+      events.push(
+        @spec.DemuxEvent::Packet(
+          @spec.MediaPacket::new(
+            pid,
+            pts,
+            dts,
+            0L,
+            true,
+            Bytes::from_array(buf),
+          ),
+        ),
+      )
+      self.pid_to_pes[pid] = []
+    }
+    _ => ()
+  }
+}
+
+///|
+pub impl @spec.Demuxer for TsDemuxer with fn tracks(self) {
+  self.track_list
+}
+
+///|
+pub impl @spec.Demuxer for TsDemuxer with fn push(self, chunk) {
+  for i in 0..<chunk.length() {
+    self.remainder.push(chunk[i])
+  }
+  let events : Array[@spec.DemuxEvent] = []
+  let mut pos = 0
+  while pos + 188 <= self.remainder.length() {
+    if self.remainder[pos] != b'\x47' {
+      pos += 1
       continue
     }
-    if packet.starts_unit {
-      joined.write_bytesview(payload_after_pointer(packet))
-    } else {
-      joined.write_bytesview(packet.payload)
+    let pkt_bytes = Bytes::from_array(self.remainder[pos:pos + 188])
+    pos += 188
+    let pkt = Packet::parse(pkt_bytes[:]) catch { _ => continue }
+    if pkt.pid == 0 {
+      if pkt.payload.length() > 1 && pkt.starts_unit {
+        let sec_start = 1 + pkt.payload[0].to_int()
+        if sec_start < pkt.payload.length() {
+          let (sec, _) = Section::parse(pkt.payload[sec_start:], 0) catch {
+            _ => continue
+          }
+          let pat = Pat::of(sec) catch { _ => continue }
+          for prog in pat.programs {
+            if prog.number != 0 {
+              self.pmt_pid = prog.pid
+              break
+            }
+          }
+        }
+      }
+    } else if pkt.pid == self.pmt_pid && self.pmt_pid > 0 {
+      if pkt.payload.length() > 1 && pkt.starts_unit {
+        let sec_start = 1 + pkt.payload[0].to_int()
+        if sec_start < pkt.payload.length() {
+          let (sec, _) = Section::parse(pkt.payload[sec_start:], 0) catch {
+            _ => continue
+          }
+          let pmt = Pmt::of(sec) catch { _ => continue }
+          self.track_list.clear()
+          for st in pmt.streams {
+            let codec = stream_type_to_codec(st.stream_type)
+            let kind = if codec.is_video() {
+              @spec.TrackKind::Video
+            } else if codec.is_audio() {
+              @spec.TrackKind::Audio
+            } else {
+              @spec.TrackKind::Data
+            }
+            let info = @spec.TrackInfo::new(st.pid, kind, codec, @spec.tb_90khz)
+            self.track_list.push(info)
+            events.push(@spec.DemuxEvent::Track(info))
+          }
+        }
+      }
+    } else if self.pid_to_pes.contains(pkt.pid) || pkt.starts_unit {
+      if pkt.starts_unit {
+        self.flush_pes(pkt.pid, events)
+        let pes = Pes::parse(pkt.payload[:]) catch { _ => continue }
+        let pts = pes.pts().unwrap_or(0L)
+        let dts = pes.dts().unwrap_or(pts)
+        self.pid_to_pts[pkt.pid] = pts
+        self.pid_to_dts[pkt.pid] = dts
+        let arr : Array[Byte] = []
+        for i in 0..<pes.data.length() {
+          arr.push(pes.data[i])
+        }
+        self.pid_to_pes[pkt.pid] = arr
+      } else {
+        match self.pid_to_pes.get(pkt.pid) {
+          Some(arr) =>
+            for i in 0..<pkt.payload.length() {
+              arr.push(pkt.payload[i])
+            }
+          None => ()
+        }
+      }
     }
   }
-  let data = joined.contents()
-  let mut at = 0
-  while at + 3 <= data.length() {
-    // Padding after the last section of a packet is 0xFF, which is not a table.
-    if (data.at(at).to_int() & 0xFF) == 0xFF {
-      break
+  if pos > 0 {
+    let rest : Array[Byte] = []
+    for i in pos..<self.remainder.length() {
+      rest.push(self.remainder[i])
     }
-    let (section, length) = Section::parse(data[:], at)
-    out.push(section)
-    at = at + length
+    self.remainder = rest
   }
-  out
+  events
+}
+
+///|
+pub impl @spec.Demuxer for TsDemuxer with fn finish(self) {
+  let events : Array[@spec.DemuxEvent] = []
+  let pids : Array[Int32] = []
+  for pid, _ in self.pid_to_pes {
+    pids.push(pid)
+  }
+  for pid in pids {
+    self.flush_pes(pid, events)
+  }
+  events.push(@spec.DemuxEvent::EndOfStream)
+  events
 }

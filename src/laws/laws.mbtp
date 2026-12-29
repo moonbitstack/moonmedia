@@ -1,3 +1,11 @@
 predicate valid_ts_pid(pid : Int) {
   pid >= 0 && pid <= 8191
 }
+
+predicate valid_pts33(pts : Int64) {
+  pts >= 0L && pts < 8589934592L
+}
+
+predicate valid_ebml_width(w : Int) {
+  w >= 1 && w <= 8
+}

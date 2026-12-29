@@ -1,0 +1,53 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmedia/text"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
+}
+
+// Values
+pub fn encode_stpp_sample(Ttml) -> Bytes
+
+pub fn encode_vttc(Cue) -> Bytes
+
+pub fn encode_wvtt_sample(Array[Cue]) -> Bytes
+
+pub fn format_vtt_time(Int64) -> String
+
+pub fn parse_vtt_time(StringView) -> Int64 raise @spec.MediaError
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Cue {
+  id : String?
+  start_ms : Int64
+  end_ms : Int64
+  settings : String
+  text : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Ttml {
+  lang : String?
+  cues : Array[Cue]
+}
+pub fn Ttml::encode(Self) -> String
+pub fn Ttml::new(cues? : Array[Cue], lang? : String) -> Self
+pub fn Ttml::parse(StringView) -> Self raise @spec.MediaError
+
+#derive(Eq, @debug.Debug)
+pub(all) struct WebVtt {
+  styles : Array[String]
+  regions : Array[String]
+  cues : Array[Cue]
+}
+pub fn WebVtt::encode(Self) -> String
+pub fn WebVtt::new(cues? : Array[Cue], styles? : Array[String], regions? : Array[String]) -> Self
+pub fn WebVtt::parse(StringView) -> Self raise @spec.MediaError
+
+// Type aliases
+
+// Traits

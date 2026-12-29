@@ -1,0 +1,139 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmedia/spec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonknob",
+  "moonbitstack/moonward",
+}
+
+// Values
+pub let tb_1khz : TimeBase
+
+pub let tb_90khz : TimeBase
+
+pub let tb_ns : TimeBase
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror MediaError {
+  Invalid(why~ : String)
+  Unsupported(what~ : String)
+  Truncated(need~ : Int32, got~ : Int32)
+  Checksum(expected~ : UInt32, got~ : UInt32)
+  LimitExceeded(name~ : String, limit~ : Int32, got~ : Int32)
+}
+pub impl Show for MediaError
+pub impl @moonward.ErrorClassified for MediaError
+
+// Types and methods
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum CodecId {
+  H264
+  H265
+  Av1
+  Vp8
+  Vp9
+  Aac
+  Opus
+  Flac
+  Ac3
+  Eac3
+  Mp3
+  WebVtt
+  Ttml
+  Scte35
+  Custom(String)
+}
+pub fn CodecId::is_audio(Self) -> Bool
+pub fn CodecId::is_text(Self) -> Bool
+pub fn CodecId::is_video(Self) -> Bool
+pub fn CodecId::name(Self) -> String
+pub impl Show for CodecId
+
+#derive(Eq, @debug.Debug)
+pub(all) enum DemuxEvent {
+  Track(TrackInfo)
+  Packet(MediaPacket)
+  EndOfStream
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_box_depth : Int32
+  max_samples : Int32
+  max_tracks : Int32
+  max_packet_bytes : Int32
+  max_manifest_items : Int32
+}
+pub fn Limits::check(String, Int32, Int32) -> Unit raise MediaError
+pub fn Limits::check_box_depth(Self, Int32) -> Unit raise MediaError
+pub fn Limits::check_manifest_items(Self, Int32) -> Unit raise MediaError
+pub fn Limits::check_packet_bytes(Self, Int32) -> Unit raise MediaError
+pub fn Limits::check_samples(Self, Int32) -> Unit raise MediaError
+pub fn Limits::check_tracks(Self, Int32) -> Unit raise MediaError
+pub fn Limits::default() -> Self
+#callsite(autofill(loc))
+pub fn Limits::resolve(base? : Self, max_box_depth? : Int32, max_samples? : Int32, max_tracks? : Int32, max_packet_bytes? : Int32, max_manifest_items? : Int32, wins? : @moonknob.Wins, clash? : @moonknob.OnClash[Self], loc~ : SourceLoc) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MediaPacket {
+  track_id : Int32
+  pts : Int64
+  dts : Int64
+  duration : Int64
+  sync : Bool
+  data : Bytes
+}
+pub fn MediaPacket::new(Int32, Int64, Int64, Int64, Bool, Bytes) -> Self
+
+#alias(Rational)
+#derive(Eq, @debug.Debug)
+pub(all) struct TimeBase {
+  num : Int64
+  den : Int64
+}
+pub fn TimeBase::from_seconds(Self, Double) -> Int64
+pub fn TimeBase::hz(Int64) -> Self
+pub fn TimeBase::new(Int64, Int64) -> Self raise MediaError
+pub fn TimeBase::rescale(Self, Int64, Self) -> Int64 raise MediaError
+pub fn TimeBase::to_seconds(Self, Int64) -> Double
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TrackInfo {
+  id : Int32
+  kind : TrackKind
+  codec : CodecId
+  timebase : TimeBase
+  width : Int32
+  height : Int32
+  sample_rate : Int32
+  channels : Int32
+  language : String
+  extra : Bytes
+}
+pub fn TrackInfo::new(Int32, TrackKind, CodecId, TimeBase, width? : Int32, height? : Int32, sample_rate? : Int32, channels? : Int32, language? : String, extra? : Bytes) -> Self
+
+#derive(Eq, @debug.Debug)
+pub(all) enum TrackKind {
+  Video
+  Audio
+  Subtitle
+  Data
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait Demuxer {
+  fn tracks(Self) -> Array[TrackInfo]
+  fn push(Self, BytesView) -> Array[DemuxEvent] raise MediaError
+  fn finish(Self) -> Array[DemuxEvent] raise MediaError
+}
+
+pub(open) trait Muxer {
+  fn add_track(Self, TrackInfo) -> Int32 raise MediaError
+  fn write_header(Self) -> Bytes raise MediaError
+  fn write_packet(Self, MediaPacket) -> Bytes raise MediaError
+  fn finish(Self) -> Bytes raise MediaError
+}

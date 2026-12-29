@@ -4,14 +4,26 @@ package "moonbitstack/moonmedia"
 import {
   "moonbitlang/core/debug",
   "moonbitstack/moonmedia/m3u8",
+  "moonbitstack/moonmedia/moq",
   "moonbitstack/moonmedia/mp4",
+  "moonbitstack/moonmedia/spec",
 }
 
 // Values
+pub fn package_demuxer(&@spec.Demuxer, Array[BytesView], target_seconds? : Double, track_alias? : UInt64) -> Bundle raise @spec.MediaError
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct Bundle {
+  cmaf_init : Bytes
+  segments : Array[Bytes]
+  hls : String
+  dash : String
+  moq_objects : Array[@moq.MoqObject]
+}
+
 pub(all) struct Packager {
   init : Bytes
   segments : Array[Segment]

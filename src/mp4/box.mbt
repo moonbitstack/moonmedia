@@ -1,9 +1,5 @@
-// Copyright 2026 Leo Cheng
-// SPDX-License-Identifier: Apache-2.0
-
 ///|
 /// Why a file could not be read.
-///
 /// `at` is the offset in the file the reader had reached, `want` what the format
 /// requires there and `got` what was actually there.
 pub(all) suberror Mp4Error {
@@ -24,42 +20,28 @@ pub impl Show for Mp4Error with fn output(self, logger) {
 
 ///|
 /// What a box holds.
-///
 /// A box either contains smaller boxes or a run of bytes. The boxes that hold
 /// both — a sample description entry is a fixed header followed by child boxes —
 /// keep the fixed part in `prefix` and the children after it, so the tree stays
 /// generic without losing a byte.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) enum Content {
   Children(prefix~ : Bytes, boxes~ : Array[Box])
   Bytes(raw~ : Bytes)
 }
 
 ///|
-pub extend Content with Eq::{equal, not_equal}
-
-///|
-pub extend Content with @moonbitlang/core/debug.Debug::{to_repr}
-
-///|
 /// One box: a type, a size and its content.
-///
 /// `large` remembers that the size was written as a 64-bit field rather than
 /// the usual 32-bit one, because writing it back the other way would change the
 /// file even though it would still be readable.
-#derive(Eq, Debug)
+#derive(Eq, @debug.Debug)
 pub(all) struct Box {
   type_ : String
   usertype : Bytes?
   large : Bool
   content : Content
 }
-
-///|
-pub extend Box with Eq::{equal, not_equal}
-
-///|
-pub extend Box with @moonbitlang/core/debug.Debug::{to_repr}
 
 ///|
 /// A box of `type_` holding smaller boxes.
@@ -205,7 +187,6 @@ fn has_children(type_ : StringView) -> Bool {
 
 ///|
 /// Read the boxes at the start of `data`.
-///
 /// Reading stops at the first byte that is not a box; a file whose last box was
 /// cut short is refused rather than half-read.
 pub fn parse(data : BytesView) -> Array[Box] raise Mp4Error {

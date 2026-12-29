@@ -353,3 +353,50 @@ fn with_duration(box : Box, duration : Int64) -> Box {
   buf.write_bytesview(raw[at + width:])
   { ..box, content: Bytes(raw=buf.contents()), }
 }
+
+///|
+/// Progressive fMP4/CMAF muxer implementing `@spec.Muxer`.
+pub struct Mp4Muxer {
+  tracks : Array[@spec.TrackInfo]
+  mut seq : UInt32
+}
+
+///|
+pub fn Mp4Muxer::new() -> Mp4Muxer {
+  { tracks: [], seq: 1U, }
+}
+
+///|
+pub impl @spec.Muxer for Mp4Muxer with fn add_track(self, info) {
+  self.tracks.push(info)
+  info.id
+}
+
+///|
+pub impl @spec.Muxer for Mp4Muxer with fn write_header(_self) {
+  let ftyp : FileType = {
+    major: "isom",
+    minor: 512,
+    compatible: ["isom", "iso6", "cmfc"],
+  }
+  ftyp.encode()
+}
+
+///|
+pub impl @spec.Muxer for Mp4Muxer with fn write_packet(self, pkt) {
+  let mfhd_box = mfhd(self.seq.reinterpret_as_int())
+  self.seq += 1U
+  let moof = Box::children("moof", [
+    mfhd_box,
+    Box::children("traf", [tfhd(pkt.track_id), tfdt(pkt.dts)]),
+  ])
+  let out = @buffer.Buffer()
+  out.write_bytesview(moof.encode())
+  out.write_bytesview(mdat(pkt.data).encode())
+  out.contents()
+}
+
+///|
+pub impl @spec.Muxer for Mp4Muxer with fn finish(_self) {
+  Bytes::make(0, 0)
+}

@@ -3,10 +3,14 @@ package "moonbitstack/moonmedia/mp4"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
+  "moonbitstack/moonvar/slice",
 }
 
 // Values
 pub fn encode(Array[Box]) -> Bytes
+
+pub fn encode_mfra(Array[Tfra]) -> Bytes
 
 pub fn ftyp(StringView, Array[String]) -> Box
 
@@ -49,21 +53,30 @@ pub fn Box::child(Self, StringView) -> Self?
 pub fn Box::children(StringView, Array[Self]) -> Self
 pub fn Box::children_of(Self, StringView) -> Array[Self]
 pub fn Box::encode(Self) -> Bytes
-pub fn Box::equal(Self, Self) -> Bool
 pub fn Box::fourcc(Self) -> StringView
 pub fn Box::is_type(Self, StringView) -> Bool
-pub fn Box::not_equal(Self, Self) -> Bool
 pub fn Box::raw(Self) -> Bytes
-pub fn Box::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum Content {
   Children(prefix~ : Bytes, boxes~ : Array[Box])
   Bytes(raw~ : Bytes)
 }
-pub fn Content::equal(Self, Self) -> Bool
-pub fn Content::not_equal(Self, Self) -> Bool
-pub fn Content::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Emsg {
+  version : Int32
+  scheme_id_uri : String
+  value : String
+  timescale : UInt32
+  presentation_time : UInt64
+  presentation_time_delta : UInt32
+  event_duration : UInt32
+  id : UInt32
+  message_data : Bytes
+}
+pub fn Emsg::encode(Self) -> Bytes
+pub fn Emsg::parse(Box) -> Self raise Mp4Error
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FileType {
@@ -72,10 +85,7 @@ pub(all) struct FileType {
   compatible : Array[String]
 }
 pub fn FileType::encode(Self) -> Bytes
-pub fn FileType::equal(Self, Self) -> Bool
-pub fn FileType::not_equal(Self, Self) -> Bool
 pub fn FileType::of(Bytes) -> Self raise Mp4Error
-pub fn FileType::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Fragment {
@@ -84,9 +94,6 @@ pub(all) struct Fragment {
   end : Int32
   runs : Array[Run]
 }
-pub fn Fragment::equal(Self, Self) -> Bool
-pub fn Fragment::not_equal(Self, Self) -> Bool
-pub fn Fragment::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct FragmentTrack {
@@ -107,9 +114,6 @@ pub(all) struct IndexReference {
   sap_type : Int32
   sap_delta_time : Int64
 }
-pub fn IndexReference::equal(Self, Self) -> Bool
-pub fn IndexReference::not_equal(Self, Self) -> Bool
-pub fn IndexReference::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct MovieFragment {
@@ -129,9 +133,6 @@ pub(all) struct MovieHeader {
   timescale : Int64
   duration : Int64
 }
-pub fn MovieHeader::equal(Self, Self) -> Bool
-pub fn MovieHeader::not_equal(Self, Self) -> Bool
-pub fn MovieHeader::to_repr(Self) -> @debug.Repr
 
 pub(all) struct Mp4 {
   data : Bytes
@@ -147,15 +148,61 @@ pub fn Mp4::movie(Self) -> Box?
 pub fn Mp4::parse(BytesView) -> Self raise Mp4Error
 pub fn Mp4::tracks(Self) -> Array[Track] raise Mp4Error
 
+pub struct Mp4Muxer {
+  tracks : Array[@spec.TrackInfo]
+  mut seq : UInt32
+}
+pub fn Mp4Muxer::new() -> Self
+pub impl @spec.Muxer for Mp4Muxer
+
+pub struct Mp4Reader {
+  source : &@slice.ByteSource
+  length : Int64
+  top_boxes : Array[(String, Int64, Int64)]
+  limits : @spec.Limits
+}
+pub fn Mp4Reader::open(&@slice.ByteSource, limits? : @spec.Limits) -> Self raise Mp4Error
+pub fn Mp4Reader::read_box(Self, StringView) -> Box? raise Mp4Error
+pub fn Mp4Reader::read_range(Self, Int64, Int32) -> Bytes raise Mp4Error
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Prft {
+  reference_track_id : UInt32
+  ntp_timestamp : UInt64
+  media_time : UInt64
+}
+pub fn Prft::encode(Self) -> Bytes
+pub fn Prft::parse(Box) -> Self raise Mp4Error
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Pssh {
+  version : Int32
+  system_id : Bytes
+  key_ids : Array[Bytes]
+  data : Bytes
+}
+pub fn Pssh::encode(Self) -> Bytes
+pub fn Pssh::parse(Box) -> Self raise Mp4Error
+
 #derive(Eq, @debug.Debug)
 pub(all) struct Run {
   track_id : Int32
   base_decode_time : Int64
   samples : Array[Sample]
 }
-pub fn Run::equal(Self, Self) -> Bool
-pub fn Run::not_equal(Self, Self) -> Bool
-pub fn Run::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Saio {
+  offsets : Array[UInt64]
+}
+pub fn Saio::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Saiz {
+  default_sample_info_size : Int32
+  sample_sizes : Array[Int32]
+}
+pub fn Saiz::encode(Self) -> Bytes
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Sample {
@@ -166,11 +213,8 @@ pub(all) struct Sample {
   composition_offset : Int64
   sync : Bool
 }
-pub fn Sample::equal(Self, Self) -> Bool
-pub fn Sample::not_equal(Self, Self) -> Bool
 pub fn Sample::pts(Self) -> Int64
 pub fn Sample::seconds(Self, Int64) -> Double
-pub fn Sample::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) struct SampleData {
@@ -184,6 +228,14 @@ pub fn SampleData::not_equal(Self, Self) -> Bool
 pub fn SampleData::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
+pub(all) struct Schm {
+  scheme_type : String
+  scheme_version : UInt32
+}
+pub fn Schm::encode(Self) -> Bytes
+pub fn Schm::parse(Box) -> Self raise Mp4Error
+
+#derive(Eq, @debug.Debug)
 pub(all) struct SegmentIndex {
   reference_id : Int32
   timescale : Int64
@@ -192,9 +244,52 @@ pub(all) struct SegmentIndex {
   references : Array[IndexReference]
 }
 pub fn SegmentIndex::encode(Self) -> Bytes
-pub fn SegmentIndex::equal(Self, Self) -> Bool
-pub fn SegmentIndex::not_equal(Self, Self) -> Bool
-pub fn SegmentIndex::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Senc {
+  samples : Array[SencSample]
+}
+pub fn Senc::encode(Self, use_subsamples? : Bool) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SencSample {
+  iv : Bytes
+  subsamples : Array[Subsample]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Subsample {
+  clear_bytes : Int32
+  protected_bytes : UInt32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Tenc {
+  default_crypt_byte_block : Int32
+  default_skip_byte_block : Int32
+  default_is_protected : Int32
+  default_per_sample_iv_size : Int32
+  default_kid : Bytes
+  default_constant_iv : Bytes
+}
+pub fn Tenc::encode(Self) -> Bytes
+pub fn Tenc::parse(Box) -> Self raise Mp4Error
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Tfra {
+  track_id : UInt32
+  entries : Array[TfraEntry]
+}
+pub fn Tfra::encode(Self) -> Bytes
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TfraEntry {
+  time : UInt64
+  moof_offset : UInt64
+  traf_number : Int32
+  trun_number : Int32
+  sample_number : Int32
+}
 
 #derive(Eq, @debug.Debug)
 pub(all) struct Track {
@@ -211,9 +306,6 @@ pub(all) struct Track {
   edit_time : Int64
   samples : Array[Sample]
 }
-pub fn Track::equal(Self, Self) -> Bool
-pub fn Track::not_equal(Self, Self) -> Bool
-pub fn Track::to_repr(Self) -> @debug.Repr
 
 #derive(Eq, @debug.Debug)
 pub(all) enum TrackKind {
@@ -223,9 +315,6 @@ pub(all) enum TrackKind {
   Hint
   Other(String)
 }
-pub fn TrackKind::equal(Self, Self) -> Bool
-pub fn TrackKind::not_equal(Self, Self) -> Bool
-pub fn TrackKind::to_repr(Self) -> @debug.Repr
 
 // Type aliases
 

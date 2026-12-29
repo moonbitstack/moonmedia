@@ -347,16 +347,6 @@ fn Cut::duration(self : Cut) -> Double {
 }
 
 ///|
-/// When a sample plays, in microseconds.
-fn micros(dts : Int64, timescale : Int64) -> Int64 {
-  if timescale <= 0L {
-    0L
-  } else {
-    dts * 1_000_000L / timescale
-  }
-}
-
-///|
 /// Where to cut: on video key frames at least `target` seconds apart, or on
 /// audio when there is no video to cut on.
 fn cut_points(tracks : Array[@mp4.Track], target : Double) -> Array[Cut] {

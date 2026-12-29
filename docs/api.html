@@ -63,12 +63,12 @@
     <aside class="api-side">
       <input class="filter" id="filter" type="search" placeholder="Filter names" aria-label="Filter names">
       <nav aria-label="Packages">
-          <a href="#m3u8" title="HLS playlists">m3u8<span>121</span></a>
+          <a href="#m3u8" title="HLS playlists">m3u8<span>57</span></a>
           <a href="#mp4" title="ISO base media">mp4<span>98</span></a>
-          <a href="#ts" title="MPEG-TS">ts<span>82</span></a>
-          <a href="#rtmp" title="RTMP">rtmp<span>69</span></a>
-          <a href="#mpd" title="DASH">mpd<span>81</span></a>
-          <a href="#moonmedia" title="Packager">moonmedia<span>22</span></a>
+          <a href="#ts" title="MPEG-TS">ts<span>76</span></a>
+          <a href="#rtmp" title="RTMP">rtmp<span>85</span></a>
+          <a href="#mpd" title="DASH">mpd<span>67</span></a>
+          <a href="#moonmedia" title="Packager">moonmedia<span>24</span></a>
       </nav>
     </aside>
     <div class="api-body">
@@ -85,10 +85,6 @@
           <li><b>mut length</b><span>Int64</span></li>
           <li><b>mut offset</b><span>Int64?</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> ByteRange::new(length : Int64, offset? : Int64) -&gt; ByteRange</code>
           <div class="doc"><p>One range, <code>length@offset</code>.</p></div>
@@ -105,10 +101,6 @@
           <li>SampleAes</li>
           <li>Other(String)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Cipher::code(self : Cipher) -&gt; String</code>
           <div class="doc"><p>The method as it appears on the wire.</p></div>
@@ -135,10 +127,6 @@
           <li><b>mut end_on_next</b><span>Bool</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> DateRange::new(id : String, start_date? : String) -&gt; DateRange</code>
           <div class="doc"><p>The interval named <code>id</code>.</p></div>
@@ -154,10 +142,6 @@
           <li><b>mut import_</b><span>String?</span></li>
           <li><b>mut queryparam</b><span>String?</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Define::new(name : String, value : String) -&gt; Define</code>
           <div class="doc"><p>A variable set to <code>value</code>.</p></div>
@@ -179,10 +163,6 @@
           <li><b>mut stable_variant_id</b><span>String?</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> IFrameStream::new(uri : String, bandwidth? : Int32) -&gt; IFrameStream</code>
           <div class="doc"><p>I-frame streams served from <code>uri</code>.</p></div>
@@ -196,10 +176,6 @@
           <li><b>mut uri</b><span>String</span></li>
           <li><b>mut byte_range</b><span>ByteRange?</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> InitSection::new(uri : String, byte_range? : ByteRange) -&gt; InitSection</code>
           <div class="doc"><p>An initialisation section served from <code>uri</code>.</p></div>
@@ -218,10 +194,6 @@
           <li><b>mut key_format_versions</b><span>String?</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Key::is_plain(self : Key) -&gt; Bool</code>
           <div class="doc"><p>Whether the key leaves the stream in the clear.</p></div>
@@ -247,10 +219,6 @@
           <li><b>mut i_frame_streams</b><span>Array[IFrameStream]</span></li>
           <li><b>mut unknown</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Master::encode(self : Master) -&gt; String</code>
         </div>
@@ -270,10 +238,6 @@
           <li>ClosedCaptions</li>
           <li>Other(String)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> MediaKind::code(self : MediaKind) -&gt; String</code>
           <div class="doc"><p>The kind as it appears on the wire.</p></div>
@@ -309,9 +273,9 @@
           <li><b>mut rendition_reports</b><span>Array[RenditionReport]</span></li>
           <li><b>mut unknown</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> MediaPlaylist::delta(self : MediaPlaylist, skip_segments : Int32) -&gt; MediaPlaylist</code>
+          <div class="doc"><p>Generate an LL-HLS delta playlist (<code>#EXT-X-SKIP:SKIPPED-SEGMENTS=...</code>) skipping the first <code>skip_segments</code> segments.</p></div>
         </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> MediaPlaylist::encode(self : MediaPlaylist) -&gt; String</code>
@@ -332,10 +296,6 @@
           <li><b>mut byte_range</b><span>ByteRange?</span></li>
           <li><b>mut gap</b><span>Bool</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Part::new(uri : String, duration : Double, independent? : Bool, byte_range? : ByteRange, gap? : Bool) -&gt; Part</code>
           <div class="doc"><p>A part of the segment at <code>uri</code> lasting <code>duration</code> seconds.</p></div>
@@ -349,10 +309,6 @@
           <li>MasterPlaylist(Master)</li>
           <li>MediaPlaylist(MediaPlaylist)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Playlist::encode(self : Playlist) -&gt; String</code>
           <div class="doc"><p>Write a playlist back out.</p>
@@ -402,10 +358,6 @@
           <li>Vod</li>
           <li>Other(String)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
@@ -418,10 +370,6 @@
           <li><b>mut start</b><span>Int64?</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> PreloadHint::new(kind : String, uri : String, byte_range? : ByteRange, start? : Int64) -&gt; PreloadHint</code>
           <div class="doc"><p>A hint that <code>uri</code> will hold the next <code>kind</code> (<code>PART</code> or <code>MAP</code>).</p></div>
@@ -448,10 +396,6 @@
           <li><b>mut forced</b><span>Bool</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Rendition::new(kind : MediaKind, group_id : String, name : String, uri? : String) -&gt; Rendition</code>
           <div class="doc"><p>A rendition called <code>name</code> in the group <code>group_id</code>.</p></div>
@@ -467,10 +411,6 @@
           <li><b>mut last_part</b><span>Int32?</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> RenditionReport::new(uri : String, last_msn? : Int64, last_part? : Int32) -&gt; RenditionReport</code>
           <div class="doc"><p>A report on the rendition at <code>uri</code>.</p></div>
@@ -484,10 +424,6 @@
           <li><b>mut width</b><span>Int32</span></li>
           <li><b>mut height</b><span>Int32</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Resolution::new(width : Int32, height : Int32) -&gt; Resolution</code>
           <div class="doc"><p>A video size in pixels.</p></div>
@@ -509,10 +445,6 @@
           <li><b>mut map</b><span>InitSection?</span></li>
           <li><b>mut parts</b><span>Array[Part]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Segment::new(uri : String, duration : Double, title? : String) -&gt; Segment</code>
           <div class="doc"><p>A segment at <code>uri</code> lasting <code>duration</code> seconds.</p></div>
@@ -530,10 +462,6 @@
           <li><b>mut can_block_reload</b><span>Bool</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> ServerControl::new() -&gt; ServerControl</code>
           <div class="doc"><p>The reload advice with nothing set.</p></div>
@@ -550,10 +478,6 @@
           <li><b>mut language</b><span>String?</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> SessionData::new(data_id : String, value? : String, uri? : String, language? : String) -&gt; SessionData</code>
           <div class="doc"><p>The metadata named <code>data_id</code>, carried inline as <code>value</code> or by <code>uri</code>.</p></div>
@@ -567,10 +491,6 @@
           <li><b>mut time_offset</b><span>Double</span></li>
           <li><b>mut precise</b><span>Bool</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Start::new(time_offset : Double, precise? : Bool) -&gt; Start</code>
           <div class="doc"><p>Start <code>time_offset</code> seconds from the beginning.</p></div>
@@ -597,14 +517,16 @@
           <li><b>mut stable_variant_id</b><span>String?</span></li>
           <li><b>mut extra</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Variant::new(uri : String, bandwidth? : Int32, codecs? : String) -&gt; Variant</code>
           <div class="doc"><p>A variant streaming <code>uri</code>, using <code>bandwidth</code> bits per second.</p></div>
         </div>
+      </div>
+      <div class="group"><span class="kind">functions</span></div>
+      <div class="entry">
+        <span class="kind">function</span>
+        <code class="sig"><span class="kw">pub fn</span> substitute_defines(text : StringView, defines : Array[Define]) -&gt; String</code>
+        <div class="doc"><p>Substitute <code>{$var}</code> references using <code>#EXT-X-DEFINE</code> entries.</p></div>
       </div>
     </section>
     <section class="pkg" id="mp4">
@@ -613,18 +535,13 @@
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Box</code>
-        <div class="doc"><p>One box: a type, a size and its content.</p>
-<p><code>large</code> remembers that the size was written as a 64-bit field rather than the usual 32-bit one, because writing it back the other way would change the file even though it would still be readable.</p></div>
+        <div class="doc"><p>One box: a type, a size and its content. <code>large</code> remembers that the size was written as a 64-bit field rather than the usual 32-bit one, because writing it back the other way would change the file even though it would still be readable.</p></div>
         <ul class="fields">
           <li><b>type_</b><span>String</span></li>
           <li><b>usertype</b><span>Bytes?</span></li>
           <li><b>large</b><span>Bool</span></li>
           <li><b>content</b><span>Content</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Box::boxes(self : Box) -&gt; Array[Box]</code>
           <div class="doc"><p>The child boxes, or an empty array for a box that holds bytes.</p></div>
@@ -669,15 +586,32 @@
       <div class="entry">
         <span class="kind">enum</span>
         <code class="sig"><span class="kw">pub(all) enum</span> Content</code>
-        <div class="doc"><p>What a box holds.</p>
-<p>A box either contains smaller boxes or a run of bytes. The boxes that hold both — a sample description entry is a fixed header followed by child boxes — keep the fixed part in <code>prefix</code> and the children after it, so the tree stays generic without losing a byte.</p></div>
+        <div class="doc"><p>What a box holds. A box either contains smaller boxes or a run of bytes. The boxes that hold both — a sample description entry is a fixed header followed by child boxes — keep the fixed part in <code>prefix</code> and the children after it, so the tree stays generic without losing a byte.</p></div>
         <ul class="variants">
           <li>Children(prefix~ : Bytes, boxes~ : Array[Box])</li>
           <li>Bytes(raw~ : Bytes)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Emsg</code>
+        <div class="doc"><p>ISO/IEC 23009-1 / CMAF <code>emsg</code> (Event Message Box, version 0 and 1).</p></div>
+        <ul class="fields">
+          <li><b>version</b><span>Int32</span></li>
+          <li><b>scheme_id_uri</b><span>String</span></li>
+          <li><b>value</b><span>String</span></li>
+          <li><b>timescale</b><span>UInt32</span></li>
+          <li><b>presentation_time</b><span>UInt64</span></li>
+          <li><b>presentation_time_delta</b><span>UInt32</span></li>
+          <li><b>event_duration</b><span>UInt32</span></li>
+          <li><b>id</b><span>UInt32</span></li>
+          <li><b>message_data</b><span>Bytes</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Emsg::encode(self : Emsg) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Emsg::parse(b : Box) -&gt; Emsg raise Mp4Error</code>
         </div>
       </div>
       <div class="entry">
@@ -689,10 +623,6 @@
           <li><b>minor</b><span>Int32</span></li>
           <li><b>compatible</b><span>Array[String]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> FileType::encode(self : FileType) -&gt; Bytes</code>
           <div class="doc"><p>Write a file type box.</p></div>
@@ -712,10 +642,6 @@
           <li><b>end</b><span>Int32</span> <em>Offset just past the fragment's last byte.</em></li>
           <li><b>runs</b><span>Array[Run]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
@@ -743,10 +669,6 @@
           <li><b>sap_type</b><span>Int32</span></li>
           <li><b>sap_delta_time</b><span>Int64</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
@@ -785,10 +707,6 @@
           <li><b>timescale</b><span>Int64</span></li>
           <li><b>duration</b><span>Int64</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
@@ -841,8 +759,7 @@
       <div class="entry">
         <span class="kind">error</span>
         <code class="sig"><span class="kw">pub(all) suberror</span> Mp4Error</code>
-        <div class="doc"><p>Why a file could not be read.</p>
-<p><code>at</code> is the offset in the file the reader had reached, <code>want</code> what the format requires there and <code>got</code> what was actually there.</p></div>
+        <div class="doc"><p>Why a file could not be read. <code>at</code> is the offset in the file the reader had reached, <code>want</code> what the format requires there and <code>got</code> what was actually there.</p></div>
         <ul class="variants">
           <li>Malformed(at~ : Int32, want~ : String, got~ : String)</li>
         </ul>
@@ -857,6 +774,73 @@
       </div>
       <div class="entry">
         <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Mp4Muxer</code>
+        <div class="doc"><p>Progressive fMP4/CMAF muxer implementing <code>@spec.Muxer</code>.</p></div>
+        <ul class="fields">
+          <li><b>tracks</b><span>Array[@spec.TrackInfo]</span></li>
+          <li><b>mut seq</b><span>UInt32</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Mp4Muxer::new() -&gt; Mp4Muxer</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Mp4Reader</code>
+        <div class="doc"><p>64-bit random-access ISO BMFF reader backed by <code>@moonvar/slice.ByteSource</code>. Supports files larger than 2 GiB by scanning only box headers and loading <code>moov</code> metadata without buffering <code>mdat</code>.</p></div>
+        <ul class="fields">
+          <li><b>source</b><span>&amp;@slice.ByteSource</span></li>
+          <li><b>length</b><span>Int64</span></li>
+          <li><b>top_boxes</b><span>Array[(String, Int64, Int64)]</span></li>
+          <li><b>limits</b><span>@spec.Limits</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Mp4Reader::open(source : &amp;@slice.ByteSource, limits~ : @spec.Limits = @spec.Limits::default() -&gt; Mp4Reader raise Mp4Error</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Mp4Reader::read_box(self : Mp4Reader, kind : StringView) -&gt; Box? raise Mp4Error</code>
+          <div class="doc"><p>Read and parse the first top-level box of <code>kind</code> (e.g. <code>"moov"</code> or <code>"ftyp"</code>).</p></div>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Mp4Reader::read_range(self : Mp4Reader, offset : Int64, size : Int32) -&gt; Bytes raise Mp4Error</code>
+          <div class="doc"><p>Read a byte range at a 64-bit offset from the underlying <code>ByteSource</code>.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Prft</code>
+        <div class="doc"><p>ISO/IEC 14496-12 <code>prft</code> (Producer Reference Time Box).</p></div>
+        <ul class="fields">
+          <li><b>reference_track_id</b><span>UInt32</span></li>
+          <li><b>ntp_timestamp</b><span>UInt64</span></li>
+          <li><b>media_time</b><span>UInt64</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Prft::encode(self : Prft) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Prft::parse(b : Box) -&gt; Prft raise Mp4Error</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Pssh</code>
+        <div class="doc"><p>ISO/IEC 23001-7 <code>pssh</code> (Protection System Specific Header Box).</p></div>
+        <ul class="fields">
+          <li><b>version</b><span>Int32</span></li>
+          <li><b>system_id</b><span>Bytes</span></li>
+          <li><b>key_ids</b><span>Array[Bytes]</span></li>
+          <li><b>data</b><span>Bytes</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Pssh::encode(self : Pssh) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Pssh::parse(b : Box) -&gt; Pssh raise Mp4Error</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Run</code>
         <div class="doc"><p>The samples one track contributes to a fragment.</p></div>
         <ul class="fields">
@@ -864,9 +848,28 @@
           <li><b>base_decode_time</b><span>Int64</span></li>
           <li><b>samples</b><span>Array[Sample]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Saio</code>
+        <div class="doc"><p>ISO/IEC 14496-12 <code>saio</code> (Sample Auxiliary Information Offsets Box).</p></div>
+        <ul class="fields">
+          <li><b>offsets</b><span>Array[UInt64]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Saio::encode(self : Saio) -&gt; Bytes</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Saiz</code>
+        <div class="doc"><p>ISO/IEC 14496-12 <code>saiz</code> (Sample Auxiliary Information Sizes Box).</p></div>
+        <ul class="fields">
+          <li><b>default_sample_info_size</b><span>Int32</span></li>
+          <li><b>sample_sizes</b><span>Array[Int32]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Saiz::encode(self : Saiz) -&gt; Bytes</code>
         </div>
       </div>
       <div class="entry">
@@ -881,10 +884,6 @@
           <li><b>composition_offset</b><span>Int64</span> <em>How far presentation time runs ahead of decode time, for reordered video.</em></li>
           <li><b>sync</b><span>Bool</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Sample::pts(self : Sample) -&gt; Int64</code>
           <div class="doc"><p>When the sample is shown, in the track's timescale.</p></div>
@@ -911,6 +910,21 @@
       </div>
       <div class="entry">
         <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Schm</code>
+        <div class="doc"><p>ISO/IEC 14496-12 <code>schm</code> (Scheme Type Box, e.g. <code>cenc</code> or <code>cbcs</code>).</p></div>
+        <ul class="fields">
+          <li><b>scheme_type</b><span>String</span></li>
+          <li><b>scheme_version</b><span>UInt32</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Schm::encode(self : Schm) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Schm::parse(b : Box) -&gt; Schm raise Mp4Error</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> SegmentIndex</code>
         <div class="doc"><p>A segment index, <code>sidx</code> (ISO/IEC 14496-12 §8.16.3).</p>
 <p>It says where the pieces of a fragmented stream are, in a form a player can read without downloading them, which is how a DASH client knows what to fetch next.</p></div>
@@ -921,15 +935,83 @@
           <li><b>first_offset</b><span>Int64</span></li>
           <li><b>references</b><span>Array[IndexReference]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> SegmentIndex::encode(self : SegmentIndex) -&gt; Bytes</code>
           <div class="doc"><p>Write a segment index back as a <code>sidx</code> box.</p>
 <p>The version is chosen from the values: a presentation time or an offset past what 32 bits hold needs the wide form, and a reader that assumed the narrow one would run into the next field.</p></div>
         </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Senc</code>
+        <div class="doc"><p>ISO/IEC 23001-7 <code>senc</code> box.</p></div>
+        <ul class="fields">
+          <li><b>samples</b><span>Array[SencSample]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Senc::encode(self : Senc, use_subsamples~ : Bool = false) -&gt; Bytes</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> SencSample</code>
+        <div class="doc"><p>Sample entry in <code>senc</code>.</p></div>
+        <ul class="fields">
+          <li><b>iv</b><span>Bytes</span></li>
+          <li><b>subsamples</b><span>Array[Subsample]</span></li>
+        </ul>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Subsample</code>
+        <div class="doc"><p>Subsample entry in <code>senc</code> (Sample Encryption Box).</p></div>
+        <ul class="fields">
+          <li><b>clear_bytes</b><span>Int32</span></li>
+          <li><b>protected_bytes</b><span>UInt32</span></li>
+        </ul>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Tenc</code>
+        <div class="doc"><p>ISO/IEC 23001-7 <code>tenc</code> (Track Encryption Box).</p></div>
+        <ul class="fields">
+          <li><b>default_crypt_byte_block</b><span>Int32</span></li>
+          <li><b>default_skip_byte_block</b><span>Int32</span></li>
+          <li><b>default_is_protected</b><span>Int32</span></li>
+          <li><b>default_per_sample_iv_size</b><span>Int32</span></li>
+          <li><b>default_kid</b><span>Bytes</span></li>
+          <li><b>default_constant_iv</b><span>Bytes</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Tenc::encode(self : Tenc) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Tenc::parse(b : Box) -&gt; Tenc raise Mp4Error</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Tfra</code>
+        <div class="doc"><p>ISO/IEC 14496-12 <code>tfra</code> box.</p></div>
+        <ul class="fields">
+          <li><b>track_id</b><span>UInt32</span></li>
+          <li><b>entries</b><span>Array[TfraEntry]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Tfra::encode(self : Tfra) -&gt; Bytes</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> TfraEntry</code>
+        <div class="doc"><p>Entry in a <code>tfra</code> (Track Fragment Random Access Box).</p></div>
+        <ul class="fields">
+          <li><b>time</b><span>UInt64</span></li>
+          <li><b>moof_offset</b><span>UInt64</span></li>
+          <li><b>traf_number</b><span>Int32</span></li>
+          <li><b>trun_number</b><span>Int32</span></li>
+          <li><b>sample_number</b><span>Int32</span></li>
+        </ul>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
@@ -953,10 +1035,6 @@ sample's decode time to get the time the sample is played at relative to
 the start of the presentation.</em></li>
           <li><b>samples</b><span>Array[Sample]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
       </div>
       <div class="entry">
         <span class="kind">enum</span>
@@ -969,16 +1047,17 @@ the start of the presentation.</em></li>
           <li>Hint</li>
           <li>Other(String)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
       </div>
       <div class="group"><span class="kind">functions</span></div>
       <div class="entry">
         <span class="kind">function</span>
         <code class="sig"><span class="kw">pub fn</span> encode(boxes : Array[Box]) -&gt; Bytes</code>
         <div class="doc"><p>Write boxes back out.</p></div>
+      </div>
+      <div class="entry">
+        <span class="kind">function</span>
+        <code class="sig"><span class="kw">pub fn</span> encode_mfra(tfras : Array[Tfra]) -&gt; Bytes</code>
+        <div class="doc"><p>Build an <code>mfra</code> (Movie Fragment Random Access Box) containing <code>tfra</code> + <code>mfro</code>.</p></div>
       </div>
       <div class="entry">
         <span class="kind">function</span>
@@ -1003,8 +1082,7 @@ the start of the presentation.</em></li>
       <div class="entry">
         <span class="kind">function</span>
         <code class="sig"><span class="kw">pub fn</span> parse(data : BytesView) -&gt; Array[Box] raise Mp4Error</code>
-        <div class="doc"><p>Read the boxes at the start of <code>data</code>.</p>
-<p>Reading stops at the first byte that is not a box; a file whose last box was cut short is refused rather than half-read.</p></div>
+        <div class="doc"><p>Read the boxes at the start of <code>data</code>. Reading stops at the first byte that is not a box; a file whose last box was cut short is refused rather than half-read.</p></div>
       </div>
       <div class="entry">
         <span class="kind">function</span>
@@ -1126,10 +1204,6 @@ piece of a unit and not the unit itself.</em></li>
           <li><b>version</b><span>Int32</span></li>
           <li><b>programs</b><span>Array[Program]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Pat::encode(self : Pat) -&gt; Bytes</code>
           <div class="doc"><p>Write a programme association table.</p></div>
@@ -1198,10 +1272,6 @@ next packet begins", which is what a video frame larger than a packet uses.</em>
           <li><b>descriptors</b><span>Bytes</span></li>
           <li><b>streams</b><span>Array[Stream]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Pmt::encode(self : Pmt) -&gt; Bytes</code>
           <div class="doc"><p>Write a programme map table.</p></div>
@@ -1228,14 +1298,49 @@ next packet begins", which is what a video frame larger than a packet uses.</em>
           <li><b>pid</b><span>Int32</span> <em>The identifier of the packet that carries this programme's map table, or
 the network information table when <code>number</code> is zero.</em></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Program::new(number : Int32, pid : Int32) -&gt; Program</code>
           <div class="doc"><p>A programme of <code>number</code> whose map table is on <code>pid</code>.</p></div>
         </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Scte35</code>
+        <div class="doc"><p>ANSI/SCTE 35 <code>splice_info_section</code> (<code>table_id = 0xFC</code>).</p></div>
+        <ul class="fields">
+          <li><b>splice_command_type</b><span>Int32</span></li>
+          <li><b>pts_adjustment</b><span>Int64</span></li>
+          <li><b>event_id</b><span>UInt32</span></li>
+          <li><b>out_of_network</b><span>Bool</span></li>
+          <li><b>immediate</b><span>Bool</span></li>
+          <li><b>splice_time</b><span>Int64?</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Scte35::parse(section : Section) -&gt; Scte35 raise TsError</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Sdt</code>
+        <ul class="fields">
+          <li><b>transport_stream_id</b><span>Int32</span></li>
+          <li><b>original_network_id</b><span>Int32</span></li>
+          <li><b>services</b><span>Array[SdtService]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Sdt::parse(section : Section) -&gt; Sdt raise TsError</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> SdtService</code>
+        <div class="doc"><p>DVB/MPEG-TS Service Description Table (<code>SDT</code>, <code>table_id = 0x42</code>).</p></div>
+        <ul class="fields">
+          <li><b>service_id</b><span>Int32</span></li>
+          <li><b>running_status</b><span>Int32</span></li>
+          <li><b>free_ca</b><span>Bool</span></li>
+          <li><b>name</b><span>String</span></li>
+        </ul>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
@@ -1251,10 +1356,6 @@ the network information table when <code>number</code> is zero.</em></li>
           <li><b>last_number</b><span>Int32</span></li>
           <li><b>body</b><span>Bytes</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Section::encode(self : Section) -&gt; Bytes</code>
           <div class="doc"><p>Write the section back, checksum included.</p></div>
@@ -1286,13 +1387,25 @@ the network information table when <code>number</code> is zero.</em></li>
           <li><b>pid</b><span>Int32</span></li>
           <li><b>descriptors</b><span>Bytes</span> <em>The descriptors as they came, tag, length and payload together.</em></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Stream::new(stream_type : Int32, pid : Int32, descriptors? : Bytes) -&gt; Stream</code>
           <div class="doc"><p>A stream of <code>stream_type</code> on <code>pid</code>, with the descriptors that describe it.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> TsDemuxer</code>
+        <div class="doc"><p>Incremental MPEG-TS demuxer implementing <code>@spec.Demuxer</code>.</p></div>
+        <ul class="fields">
+          <li><b>mut remainder</b><span>Array[Byte]</span></li>
+          <li><b>mut pmt_pid</b><span>Int32</span></li>
+          <li><b>track_list</b><span>Array[@spec.TrackInfo]</span></li>
+          <li><b>pid_to_pes</b><span>Map[Int32, Array[Byte]]</span></li>
+          <li><b>pid_to_pts</b><span>Map[Int32, Int64]</span></li>
+          <li><b>pid_to_dts</b><span>Map[Int32, Int64]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> TsDemuxer::new() -&gt; TsDemuxer</code>
         </div>
       </div>
       <div class="entry">
@@ -1310,6 +1423,18 @@ the network information table when <code>number</code> is zero.</em></li>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> TsError::to_string(Self) -&gt; String</code>
           <div class="doc"><p>The message, as the error prints it.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> TsMuxer</code>
+        <div class="doc"><p>Incremental MPEG-TS muxer implementing <code>@spec.Muxer</code>.</p></div>
+        <ul class="fields">
+          <li><b>streams</b><span>Array[Stream]</span></li>
+          <li><b>counters</b><span>Map[Int32, Int32]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> TsMuxer::new() -&gt; TsMuxer</code>
         </div>
       </div>
       <div class="group"><span class="kind">functions</span></div>
@@ -1492,6 +1617,113 @@ data.</em></li>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> ExAudioHeader</code>
+        <div class="doc"><p>Enhanced-RTMP v2 audio header (<code>SoundFormat = 9</code> / <code>ExHeader</code>).</p></div>
+        <ul class="fields">
+          <li><b>packet_type</b><span>ExPacketType</span></li>
+          <li><b>fourcc</b><span>String</span></li>
+          <li><b>payload</b><span>Bytes</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ExAudioHeader::encode(self : ExAudioHeader) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ExAudioHeader::parse(data : BytesView) -&gt; ExAudioHeader raise @spec.MediaError</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">enum</span>
+        <code class="sig"><span class="kw">pub(all) enum</span> ExPacketType</code>
+        <div class="doc"><p>Enhanced-RTMP v2 FourCC packet types.</p></div>
+        <ul class="variants">
+          <li>SequenceStart</li>
+          <li>CodedFrames</li>
+          <li>SequenceEnd</li>
+          <li>CodedFramesX</li>
+          <li>Metadata</li>
+          <li>Mpeg2TsSequenceStart</li>
+          <li>Multitrack</li>
+          <li>Other(Int32)</li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ExPacketType::code(self : ExPacketType) -&gt; Int32</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ExPacketType::of(code : Int32) -&gt; ExPacketType</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> ExVideoHeader</code>
+        <div class="doc"><p>Enhanced-RTMP v2 video header (<code>IsExHeader = 1</code>).</p></div>
+        <ul class="fields">
+          <li><b>frame_type</b><span>Int32</span></li>
+          <li><b>packet_type</b><span>ExPacketType</span></li>
+          <li><b>fourcc</b><span>String</span></li>
+          <li><b>track_id</b><span>Int32?</span></li>
+          <li><b>composition_time</b><span>Int32</span></li>
+          <li><b>payload</b><span>Bytes</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ExVideoHeader::encode(self : ExVideoHeader) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ExVideoHeader::parse(data : BytesView) -&gt; ExVideoHeader raise @spec.MediaError</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> FlvHeader</code>
+        <div class="doc"><p>FLV file header (<code>"FLV"</code>, version 1, flags, data offset = 9).</p></div>
+        <ul class="fields">
+          <li><b>has_audio</b><span>Bool</span></li>
+          <li><b>has_video</b><span>Bool</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> FlvHeader::encode(self : FlvHeader) -&gt; Bytes</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> FlvHeader::parse(data : BytesView) -&gt; (FlvHeader, Int32) raise @spec.MediaError</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> FlvTag</code>
+        <div class="doc"><p>One FLV tag record (header + payload).</p></div>
+        <ul class="fields">
+          <li><b>kind</b><span>FlvTagKind</span></li>
+          <li><b>timestamp</b><span>UInt32</span></li>
+          <li><b>stream_id</b><span>Int32</span></li>
+          <li><b>data</b><span>Bytes</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> FlvTag::encode(self : FlvTag) -&gt; Bytes</code>
+          <div class="doc"><p>Encode one FLV tag followed by its 4-byte <code>PreviousTagSize</code>.</p></div>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> FlvTag::parse_at(data : BytesView, offset : Int32) -&gt; (FlvTag, Int32) raise @spec.MediaError</code>
+          <div class="doc"><p>Parse one FLV tag at <code>offset</code>, returning <code>(tag, next_offset)</code>.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">enum</span>
+        <code class="sig"><span class="kw">pub(all) enum</span> FlvTagKind</code>
+        <div class="doc"><p>FLV tag type identifier.</p></div>
+        <ul class="variants">
+          <li>Audio</li>
+          <li>Video</li>
+          <li>Script</li>
+          <li>Other(Int32)</li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> FlvTagKind::code(self : FlvTagKind) -&gt; Int32</code>
+        </div>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> FlvTagKind::of(code : Int32) -&gt; FlvTagKind</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Handshake</code>
         <div class="doc"><p>A handshake as the receiving side sees it.</p>
 <p>The server answers with its own block and an echo of the client's, and the client answers with an echo of the server's. The two echoes are what tells each side that the other can read what it writes.</p></div>
@@ -1528,10 +1760,6 @@ data.</em></li>
           <li><b>timestamp</b><span>Int32</span> <em>Milliseconds, and the same for every chunk of the message.</em></li>
           <li><b>payload</b><span>Bytes</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Message::new(type_ : Int32, stream_id : Int32, payload : Bytes, timestamp? : Int32) -&gt; Message</code>
           <div class="doc"><p>A message of <code>type_</code> on <code>stream_id</code>, carrying <code>payload</code>.</p></div>
@@ -1655,6 +1883,10 @@ data.</em></li>
       </div>
       <div class="entry">
         <span class="kind">function</span>
+        <code class="sig"><span class="kw">pub fn</span> fourcc_to_codec(fourcc : StringView) -&gt; @spec.CodecId</code>
+      </div>
+      <div class="entry">
+        <span class="kind">function</span>
         <code class="sig"><span class="kw">pub fn</span> pong(timestamp : Int32) -&gt; Message</code>
         <div class="doc"><p>The user control event that answers a ping with a pong.</p></div>
       </div>
@@ -1746,7 +1978,7 @@ data.</em></li>
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> AdaptationSet</code>
-        <div class="doc"><p>A group of representations a player chooses between: the video renditions of one period, or the audio ones.</p></div>
+        <div class="doc"><p>A group of representations a player chooses between.</p></div>
         <ul class="fields">
           <li><b>mut id</b><span>Int32?</span></li>
           <li><b>mut content_type</b><span>String?</span></li>
@@ -1766,13 +1998,8 @@ data.</em></li>
           <li><b>mut protection</b><span>Array[ContentProtection]</span></li>
           <li><b>mut representations</b><span>Array[Representation]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> AdaptationSet::new(content_type? : String, mime_type? : String, lang? : String) -&gt; AdaptationSet</code>
-          <div class="doc"><p>A set carrying <code>content_type</code>, <code>mime_type</code> and a language.</p></div>
         </div>
       </div>
       <div class="entry">
@@ -1792,6 +2019,31 @@ data.</em></li>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> ContentProtection::new(scheme_id_uri : String, value? : String, pssh? : Bytes) -&gt; ContentProtection</code>
           <div class="doc"><p>An entry for <code>scheme_id_uri</code>, optionally carrying a value and a header.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Event</code>
+        <div class="doc"><p><code>&lt;Event&gt;</code> entry inside an <code>&lt;EventStream&gt;</code>.</p></div>
+        <ul class="fields">
+          <li><b>mut presentation_time</b><span>Int64?</span></li>
+          <li><b>mut duration</b><span>Int64?</span></li>
+          <li><b>mut id</b><span>String?</span></li>
+          <li><b>mut message_data</b><span>String?</span></li>
+        </ul>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> EventStream</code>
+        <div class="doc"><p><code>&lt;EventStream&gt;</code> element for SCTE-35 / timed metadata events.</p></div>
+        <ul class="fields">
+          <li><b>mut scheme_id_uri</b><span>String</span></li>
+          <li><b>mut value</b><span>String?</span></li>
+          <li><b>mut timescale</b><span>Int64?</span></li>
+          <li><b>mut events</b><span>Array[Event]</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> EventStream::new(scheme_id_uri : String, value? : String, timescale? : Int64) -&gt; EventStream</code>
         </div>
       </div>
       <div class="entry">
@@ -1816,27 +2068,35 @@ data.</em></li>
         <code class="sig"><span class="kw">pub(all) enum</span> Kind</code>
         <div class="doc"><p>Whether a presentation is a file to play or a stream still being written.</p></div>
         <ul class="variants">
-          <li>Static <em>A presentation that is complete.</em></li>
-          <li>Dynamic <em>A presentation that keeps growing, where the manifest is reloaded.</em></li>
+          <li>Static</li>
+          <li>Dynamic</li>
           <li>Other(String)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Kind::code(self : Kind) -&gt; String</code>
-          <div class="doc"><p>The kind as it is written.</p></div>
         </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Kind::of(code : StringView) -&gt; Kind</code>
-          <div class="doc"><p>The kind a written value names.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Latency</code>
+        <div class="doc"><p>LL-DASH <code>&lt;Latency&gt;</code> element inside <code>&lt;ServiceDescription&gt;</code>.</p></div>
+        <ul class="fields">
+          <li><b>mut target_ms</b><span>Int64?</span></li>
+          <li><b>mut min_ms</b><span>Int64?</span></li>
+          <li><b>mut max_ms</b><span>Int64?</span></li>
+          <li><b>mut reference_id</b><span>Int32?</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> Latency::new(target_ms? : Int64, min_ms? : Int64, max_ms? : Int64, reference_id? : Int32) -&gt; Latency</code>
         </div>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Manifest</code>
-        <div class="doc"><p>A media presentation description: what a DASH client reads before it fetches anything.</p></div>
+        <div class="doc"><p>A media presentation description (DASH / LL-DASH).</p></div>
         <ul class="fields">
           <li><b>mut kind</b><span>Kind</span></li>
           <li><b>mut profiles</b><span>String?</span></li>
@@ -1848,46 +2108,34 @@ data.</em></li>
           <li><b>mut time_shift_buffer_depth</b><span>Double?</span></li>
           <li><b>mut suggested_delay</b><span>Double?</span></li>
           <li><b>mut base_url</b><span>String?</span></li>
+          <li><b>mut service_descriptions</b><span>Array[ServiceDescription]</span></li>
+          <li><b>mut utc_timings</b><span>Array[UtcTiming]</span></li>
           <li><b>mut periods</b><span>Array[Period]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Manifest::encode(self : Manifest) -&gt; String</code>
-          <div class="doc"><p>Write the manifest.</p></div>
+          <div class="doc"><p>Write the manifest as formatted XML.</p></div>
         </div>
         <div class="entry method">
-          <code class="sig"><span class="kw">pub fn</span> Manifest::new(kind? : Kind) -&gt; Manifest</code>
-          <div class="doc"><p>A manifest for a complete presentation, with nothing set but the kind.</p></div>
+          <code class="sig"><span class="kw">pub fn</span> Manifest::new(kind~ : Kind = Static) -&gt; Manifest</code>
         </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Manifest::parse(text : StringView) -&gt; Manifest raise MpdError</code>
-          <div class="doc"><p>Read a manifest.</p></div>
+          <div class="doc"><p>Read a DASH / LL-DASH manifest using <code>@moonxml</code>.</p></div>
         </div>
       </div>
       <div class="entry">
         <span class="kind">error</span>
         <code class="sig"><span class="kw">pub(all) suberror</span> MpdError</code>
-        <div class="doc"><p>Why a manifest could not be read.</p>
-<p><code>at</code> is the byte offset the reader had reached, <code>want</code> what the grammar requires there and <code>got</code> what was there.</p></div>
+        <div class="doc"><p>Raised when an MPD manifest cannot be parsed.</p></div>
         <ul class="variants">
           <li>Malformed(at~ : Int32, want~ : String, got~ : String)</li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">output</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
-        <div class="entry method">
-          <code class="sig"><span class="kw">pub fn</span> MpdError::to_string(Self) -&gt; String</code>
-          <div class="doc"><p>The message, as the error prints it.</p></div>
-        </div>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Period</code>
-        <div class="doc"><p>A stretch of the presentation that is played on its own: a title, or the part of a live stream between two ad breaks.</p></div>
+        <div class="doc"><p>A stretch of the presentation played on its own.</p></div>
         <ul class="fields">
           <li><b>mut id</b><span>String?</span></li>
           <li><b>mut start</b><span>Double?</span></li>
@@ -1897,15 +2145,11 @@ data.</em></li>
           <li><b>mut segment_list</b><span>SegmentList?</span></li>
           <li><b>mut segment_base</b><span>SegmentBase?</span></li>
           <li><b>mut protection</b><span>Array[ContentProtection]</span></li>
+          <li><b>mut event_streams</b><span>Array[EventStream]</span></li>
           <li><b>mut adaptations</b><span>Array[AdaptationSet]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Period::new(id? : String, start? : Double) -&gt; Period</code>
-          <div class="doc"><p>A period that starts at <code>start</code> seconds.</p></div>
         </div>
       </div>
       <div class="entry">
@@ -1941,7 +2185,7 @@ data.</em></li>
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Representation</code>
-        <div class="doc"><p>One encoding of the presentation: a single quality a player can choose.</p></div>
+        <div class="doc"><p>One encoding of the presentation.</p></div>
         <ul class="fields">
           <li><b>mut id</b><span>String</span></li>
           <li><b>mut bandwidth</b><span>Int32?</span></li>
@@ -1957,13 +2201,8 @@ data.</em></li>
           <li><b>mut segment_base</b><span>SegmentBase?</span></li>
           <li><b>mut protection</b><span>Array[ContentProtection]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Representation::new(id : String, bandwidth? : Int32) -&gt; Representation</code>
-          <div class="doc"><p>A representation of <code>id</code> costing <code>bandwidth</code> bits per second.</p></div>
         </div>
       </div>
       <div class="entry">
@@ -2033,21 +2272,31 @@ data.</em></li>
       </div>
       <div class="entry">
         <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> ServiceDescription</code>
+        <div class="doc"><p>LL-DASH <code>&lt;ServiceDescription&gt;</code> element.</p></div>
+        <ul class="fields">
+          <li><b>mut id</b><span>Int32?</span></li>
+          <li><b>mut latency</b><span>Latency?</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> ServiceDescription::new(id? : Int32, latency? : Latency) -&gt; ServiceDescription</code>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Template</code>
-        <div class="doc"><p>How the segments of a representation are addressed: a template with the numbers filled in, which is what almost every manifest uses.</p></div>
+        <div class="doc"><p>How the segments of a representation are addressed.</p></div>
         <ul class="fields">
           <li><b>mut timescale</b><span>Int64?</span></li>
-          <li><b>mut duration</b><span>Int64?</span> <em>The length of a segment in timescale units, when they are all the same.</em></li>
+          <li><b>mut duration</b><span>Int64?</span></li>
           <li><b>mut start_number</b><span>Int64?</span></li>
           <li><b>mut presentation_time_offset</b><span>Int64?</span></li>
-          <li><b>mut initialization</b><span>String?</span> <em>Where the initialisation segment is, with <code>$RepresentationID$</code> in it.</em></li>
-          <li><b>mut media</b><span>String?</span> <em>Where the segments are, with <code>$Number$</code> or <code>$Time$</code> in it.</em></li>
-          <li><b>mut timeline</b><span>Array[Timeline]</span> <em>The segments' times and lengths, when they are not all the same.</em></li>
+          <li><b>mut availability_time_offset</b><span>Double?</span></li>
+          <li><b>mut availability_time_complete</b><span>Bool?</span></li>
+          <li><b>mut initialization</b><span>String?</span></li>
+          <li><b>mut media</b><span>String?</span></li>
+          <li><b>mut timeline</b><span>Array[Timeline]</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Template::count(self : Template, seconds : Double) -&gt; Int32</code>
           <div class="doc"><p>How many segments this template addresses, when the presentation lasts <code>seconds</code>.</p>
@@ -2059,7 +2308,6 @@ data.</em></li>
         </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Template::new() -&gt; Template</code>
-          <div class="doc"><p>A template with nothing set.</p></div>
         </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Template::segment_url(self : Template, number? : Int64, representation_id? : StringView, time? : Int64, bandwidth? : Int32) -&gt; String</code>
@@ -2071,23 +2319,29 @@ data.</em></li>
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Timeline</code>
-        <div class="doc"><p>Where a segment starts and how long it runs, for a stream whose segments do not have one length.</p></div>
+        <div class="doc"><p>Segment timeline entry (<code>&lt;S t="..." d="..." r="..."/&gt;</code>).</p></div>
         <ul class="fields">
-          <li><b>mut time</b><span>Int64?</span> <em>The start, in timescale units; absent means "where the last one ended".</em></li>
+          <li><b>mut time</b><span>Int64?</span></li>
           <li><b>mut duration</b><span>Int64</span></li>
-          <li><b>mut repeat</b><span>Int32</span> <em>How many times the entry repeats, <code>-1</code> for "until the next entry".</em></li>
+          <li><b>mut repeat</b><span>Int32</span></li>
         </ul>
-        <div class="entry method derived">
-          <code class="sig">equal, not_equal, to_repr</code>
-          <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
-        </div>
         <div class="entry method">
-          <code class="sig"><span class="kw">pub fn</span> Timeline::new(duration : Int64, repeat? : Int32, time? : Int64) -&gt; Timeline</code>
-          <div class="doc"><p>A run of segments of <code>duration</code> in timescale units.</p></div>
+          <code class="sig"><span class="kw">pub fn</span> Timeline::new(duration : Int64, repeat~ : Int32 = 0, time? : Int64) -&gt; Timeline</code>
         </div>
         <div class="entry method">
           <code class="sig"><span class="kw">pub fn</span> Timeline::span(self : Timeline) -&gt; Int64</code>
-          <div class="doc"><p>How long the entry lasts, in timescale units: a repeat of negative one means the run lasts until the next entry, which only the next entry can say.</p></div>
+        </div>
+      </div>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> UtcTiming</code>
+        <div class="doc"><p><code>&lt;UTCTiming&gt;</code> clock synchronization element.</p></div>
+        <ul class="fields">
+          <li><b>mut scheme_id_uri</b><span>String</span></li>
+          <li><b>mut value</b><span>String?</span></li>
+        </ul>
+        <div class="entry method">
+          <code class="sig"><span class="kw">pub fn</span> UtcTiming::new(scheme_id_uri : String, value? : String) -&gt; UtcTiming</code>
         </div>
       </div>
       <div class="group"><span class="kind">functions</span></div>
@@ -2107,6 +2361,18 @@ data.</em></li>
     <section class="pkg" id="moonmedia">
       <h2>moonmedia <span>Packager</span></h2>
       <p>An MP4 in, key-frame segments and the playlists that name them out.</p>
+      <div class="entry">
+        <span class="kind">struct</span>
+        <code class="sig"><span class="kw">pub(all) struct</span> Bundle</code>
+        <div class="doc"><p>Unified multi-protocol output produced from any <code>&amp;@spec.Demuxer</code>.</p></div>
+        <ul class="fields">
+          <li><b>cmaf_init</b><span>Bytes</span></li>
+          <li><b>segments</b><span>Array[Bytes]</span></li>
+          <li><b>hls</b><span>String</span></li>
+          <li><b>dash</b><span>String</span></li>
+          <li><b>moq_objects</b><span>Array[@moq.MoqObject]</span></li>
+        </ul>
+      </div>
       <div class="entry">
         <span class="kind">struct</span>
         <code class="sig"><span class="kw">pub(all) struct</span> Packager</code>
@@ -2217,6 +2483,12 @@ segments may want to know.</em></li>
           <code class="sig">equal, not_equal, to_repr</code>
           <div class="doc"><p>Written by <code>#derive</code> or the trait written for the type.</p></div>
         </div>
+      </div>
+      <div class="group"><span class="kind">functions</span></div>
+      <div class="entry">
+        <span class="kind">function</span>
+        <code class="sig"><span class="kw">pub fn</span> package_demuxer(demuxer : &amp;@spec.Demuxer, chunks : Array[BytesView], target_seconds~ : Double = 2.0, track_alias~ : UInt64 = 1UL) -&gt; Bundle raise @spec.MediaError</code>
+        <div class="doc"><p>Package media chunks from any open <code>&amp;@spec.Demuxer</code> into CMAF segments, an HLS/LL-HLS playlist, a DASH/LL-DASH MPD manifest, and MOQT objects.</p></div>
       </div>
     </section>
     </div>

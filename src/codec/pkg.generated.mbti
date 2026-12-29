@@ -1,0 +1,152 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmedia/codec"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
+}
+
+// Values
+pub fn annexb_join(Array[Bytes]) -> Bytes
+
+pub fn annexb_split(BytesView) -> Array[Bytes]
+
+pub fn annexb_to_length(BytesView, length_size? : Int32) -> Bytes raise @spec.MediaError
+
+pub fn length_join(Array[Bytes], length_size? : Int32) -> Bytes raise @spec.MediaError
+
+pub fn length_split(BytesView, length_size? : Int32) -> Array[Bytes] raise @spec.MediaError
+
+pub fn length_to_annexb(BytesView, length_size? : Int32) -> Bytes raise @spec.MediaError
+
+pub fn parse_adts_header(BytesView) -> (AudioSpecificConfig, Int32) raise @spec.MediaError
+
+pub fn parse_avc_sps(BytesView) -> SpsInfo raise @spec.MediaError
+
+pub fn rfc6381_of(@spec.CodecId) -> String
+
+pub fn strip_epb(BytesView) -> Bytes
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct AudioSpecificConfig {
+  object_type : Int32
+  freq_index : Int32
+  sample_rate : Int32
+  channel_config : Int32
+}
+pub fn AudioSpecificConfig::adts_header(Self, Int32) -> Bytes
+pub fn AudioSpecificConfig::encode(Self) -> Bytes
+pub fn AudioSpecificConfig::parse(BytesView) -> Self raise @spec.MediaError
+pub fn AudioSpecificConfig::rfc6381(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Av1CodecConfig {
+  seq_profile : Int32
+  seq_level_idx_0 : Int32
+  seq_tier_0 : Bool
+  high_bitdepth : Bool
+  twelve_bit : Bool
+  monochrome : Bool
+  chroma_subsampling_x : Bool
+  chroma_subsampling_y : Bool
+  chroma_sample_position : Int32
+  config_obus : Bytes
+}
+pub fn Av1CodecConfig::bit_depth(Self) -> Int32
+pub fn Av1CodecConfig::encode(Self) -> Bytes
+pub fn Av1CodecConfig::parse(BytesView) -> Self raise @spec.MediaError
+pub fn Av1CodecConfig::rfc6381(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct AvcDecoderConfig {
+  profile_idc : Int32
+  compatibility : Int32
+  level_idc : Int32
+  length_size : Int32
+  sps : Array[Bytes]
+  pps : Array[Bytes]
+}
+pub fn AvcDecoderConfig::encode(Self) -> Bytes
+pub fn AvcDecoderConfig::parse(BytesView) -> Self raise @spec.MediaError
+pub fn AvcDecoderConfig::rfc6381(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct FlacStreamInfo {
+  min_block_size : Int32
+  max_block_size : Int32
+  sample_rate : Int32
+  channels : Int32
+  bits_per_sample : Int32
+  total_samples : Int64
+}
+pub fn FlacStreamInfo::parse(BytesView) -> Self raise @spec.MediaError
+pub fn FlacStreamInfo::rfc6381(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HevcDecoderConfig {
+  general_profile_space : Int32
+  general_tier_flag : Bool
+  general_profile_idc : Int32
+  general_profile_compat : UInt32
+  general_constraint_flags : UInt64
+  general_level_idc : Int32
+  chroma_format : Int32
+  bit_depth_luma : Int32
+  bit_depth_chroma : Int32
+  length_size : Int32
+  arrays : Array[HevcNalArray]
+}
+pub fn HevcDecoderConfig::encode(Self) -> Bytes
+pub fn HevcDecoderConfig::parse(BytesView) -> Self raise @spec.MediaError
+pub fn HevcDecoderConfig::rfc6381(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HevcNalArray {
+  array_completeness : Bool
+  nal_type : Int32
+  nals : Array[Bytes]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct OpusHead {
+  version : Int32
+  channels : Int32
+  pre_skip : Int32
+  input_sample_rate : UInt32
+  output_gain : Int32
+  mapping_family : Int32
+}
+pub fn OpusHead::encode(Self) -> Bytes
+pub fn OpusHead::parse(BytesView) -> Self raise @spec.MediaError
+pub fn OpusHead::rfc6381(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SpsInfo {
+  profile_idc : Int32
+  compatibility : Int32
+  level_idc : Int32
+  width : Int32
+  height : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vp9CodecConfig {
+  profile : Int32
+  level : Int32
+  bit_depth : Int32
+  chroma_subsampling : Int32
+  video_full_range : Bool
+  colour_primaries : Int32
+  transfer_characteristics : Int32
+  matrix_coefficients : Int32
+}
+pub fn Vp9CodecConfig::encode(Self) -> Bytes
+pub fn Vp9CodecConfig::parse(BytesView) -> Self raise @spec.MediaError
+pub fn Vp9CodecConfig::rfc6381(Self) -> String
+
+// Type aliases
+
+// Traits

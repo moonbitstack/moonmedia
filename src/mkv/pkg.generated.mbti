@@ -1,0 +1,107 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonmedia/mkv"
+
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitstack/moonmedia/spec",
+  "moonbitstack/moonvar/slice",
+}
+
+// Values
+pub fn codec_to_matroska(@spec.CodecId) -> String
+
+pub let id_audio : UInt64
+
+pub let id_block : UInt64
+
+pub let id_block_group : UInt64
+
+pub let id_channels : UInt64
+
+pub let id_cluster : UInt64
+
+pub let id_codec_id : UInt64
+
+pub let id_codec_private : UInt64
+
+pub let id_cues : UInt64
+
+pub let id_doctype : UInt64
+
+pub let id_ebml : UInt64
+
+pub let id_info : UInt64
+
+pub let id_pixel_height : UInt64
+
+pub let id_pixel_width : UInt64
+
+pub let id_segment : UInt64
+
+pub let id_simple_block : UInt64
+
+pub let id_timestamp : UInt64
+
+pub let id_timestamp_scale : UInt64
+
+pub let id_track_entry : UInt64
+
+pub let id_track_number : UInt64
+
+pub let id_track_type : UInt64
+
+pub let id_tracks : UInt64
+
+pub let id_video : UInt64
+
+pub fn matroska_codec(StringView) -> @spec.CodecId
+
+pub fn read_id(BytesView, Int32) -> (UInt64, Int32) raise @spec.MediaError
+
+pub fn read_size(BytesView, Int32) -> Vint raise @spec.MediaError
+
+pub fn read_uint(BytesView) -> UInt64
+
+pub fn split_lacing(BytesView, Int32) -> Array[Bytes] raise @spec.MediaError
+
+pub fn write_elem(@buffer.Buffer, UInt64, Bytes) -> Unit
+
+pub fn write_id(@buffer.Buffer, UInt64) -> Unit
+
+pub fn write_size(@buffer.Buffer, UInt64) -> Unit
+
+pub fn write_uint(@buffer.Buffer, UInt64) -> Unit
+
+pub fn write_unknown_size(@buffer.Buffer) -> Unit
+
+// Errors
+
+// Types and methods
+pub struct MkvDemuxer {
+  mut timestamp_scale : Int64
+  mut cluster_time : Int64
+  track_list : Array[@spec.TrackInfo]
+  mut buf : Array[Byte]
+}
+pub fn MkvDemuxer::new() -> Self
+pub fn MkvDemuxer::open(&@slice.ByteSource, max_probe? : Int32) -> (Self, Array[@spec.DemuxEvent]) raise @spec.MediaError
+pub impl @spec.Demuxer for MkvDemuxer
+
+pub struct MkvMuxer {
+  doctype : String
+  tracks : Array[@spec.TrackInfo]
+}
+pub fn MkvMuxer::new(doctype? : String) -> Self
+pub impl @spec.Muxer for MkvMuxer
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Vint {
+  value : UInt64
+  width : Int32
+  unknown : Bool
+}
+
+// Type aliases
+
+// Traits

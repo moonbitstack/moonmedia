@@ -1,0 +1,11 @@
+import {
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/core/string",
+  "moonbitstack/moonmedia/mp4",
+  "moonbitstack/moonmedia/spec",
+  "moonbitstack/moonxml",
+  "moonbitstack/moonxml/xml",
+  "moonbitstack/moonxml/write",
+}

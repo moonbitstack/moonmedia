@@ -1,6 +1,6 @@
 name = "moonbitstack/moonmedia"
 
-version = "0.4.0"
+version = "0.4.1"
 
 readme = "README.md"
 
@@ -45,7 +45,7 @@ source = "src"
 import {
   "moonbitstack/moonbase@0.9.0",
   "moonbitstack/moonvar@0.6.0",
-  "moonbitstack/moonxml@0.4.0",
-  "moonbitstack/moonknob@0.5.0",
-  "moonbitstack/moonward@0.5.0",
+  "moonbitstack/moonxml@0.4.1",
+  "moonbitstack/moonknob@0.5.1",
+  "moonbitstack/moonward@0.5.1",
 }
